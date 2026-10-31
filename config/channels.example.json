@@ -1,0 +1,40 @@
+{
+  "channels": {
+    "tinder": {
+      "enabled": false,
+      "auth_type": "oauth_token",
+      "settings": {
+        "auto_like": false,
+        "bio_analyzer": true
+      }
+    },
+    "bumble": {
+      "enabled": false,
+      "auth_type": "session_cookie",
+      "settings": {
+        "first_move_helper": true
+      }
+    },
+    "whatsapp": {
+      "enabled": false,
+      "auth_type": "qr_or_baileys",
+      "settings": {
+        "message_analyzer": true,
+        "auto_reply": false
+      }
+    },
+    "instagram": {
+      "enabled": false,
+      "auth_type": "session_cookie",
+      "settings": {
+        "dm_monitoring": true,
+        "story_reply_suggestions": true
+      }
+    }
+  },
+  "ai_persona": {
+    "tone": "charismatic_natural",
+    "language": "tr",
+    "strict_mode": "manual_review"
+  }
+}

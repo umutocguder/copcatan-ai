@@ -1,0 +1,12 @@
+{
+  "name": "copcatan-ai",
+  "version": "1.0.0",
+  "description": "Multi-platform Matchmaking & Conversational AI Hub (Tinder, Bumble, WhatsApp, Instagram).",
+  "author": "11Hopem <umutocgdr@gmail.com>",
+  "license": "11Hopem Proprietary",
+  "homepage": "https://11hopem.com",
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests",
+    "lint": "python3 -m py_compile src/*.py tests/*.py 2>/dev/null || true"
+  }
+}
