@@ -3,194 +3,366 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Copcatan AI — Multi-Platform Matchmaking & Messaging Intelligence</title>
+  <title>Copcatan AI — Matchmaking & Conversational Intelligence Suite</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="web/src/style.css">
 </head>
 <body>
-  <div class="aurora-canvas">
-    <div class="aurora-glow-1"></div>
-    <div class="aurora-glow-2"></div>
-    <div class="aurora-glow-3"></div>
-  </div>
+  <div class="bg-grid-overlay"></div>
+  <div class="bg-radial-depth"></div>
 
-  <div class="app-wrapper">
-    <header class="app-header">
-      <div class="brand-section">
-        <img src="assets/images/logo.svg" alt="Copcatan AI Logo" class="brand-logo">
-        <div>
-          <h1 class="brand-title">Copcatan AI</h1>
-          <p class="brand-subtitle">Multi-Platform Matchmaking Intelligence Hub</p>
+  <div class="app-container">
+    <!-- Top Navigation Bar -->
+    <header class="navbar-top">
+      <a href="#" class="brand-wrapper">
+        <div class="brand-icon-box">
+          <img src="assets/images/logo.svg" alt="Copcatan AI">
         </div>
-      </div>
-      <div class="header-badges">
-        <span class="pill-badge active"><span class="status-dot"></span> Core Online</span>
-        <span class="pill-badge">⚡ Sub-Second Engine</span>
-        <span class="pill-badge">✨ 11Hopem</span>
+        <div class="brand-title-group">
+          <h1>Copcatan AI</h1>
+          <p>Intelligence Suite &middot; Tinder &middot; Bumble &middot; WhatsApp &middot; Instagram</p>
+        </div>
+      </a>
+
+      <nav class="nav-tabs-group" aria-label="Main Navigation">
+        <button class="nav-tab-btn active" data-tab="swipe">
+          <span>🂡 Swipe Engine</span>
+          <span class="tab-badge">Tinder</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="bumble">
+          <span>🐝 First Move</span>
+          <span class="tab-badge">Bumble</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="chat">
+          <span>💬 Chat Copilot</span>
+          <span class="tab-badge">WhatsApp & DM</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="radar">
+          <span>🎯 Story & Bio Radar</span>
+          <span class="tab-badge">Instagram</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions-right">
+        <button id="soundToggleBtn" class="icon-action-btn" title="Toggle Sound Feedback">🔊</button>
+        <div class="badge-live-engine">
+          <div class="pulsing-indicator"></div>
+          <span>Engine Online</span>
+        </div>
       </div>
     </header>
 
-    <main class="bento-grid">
-      <!-- Bento Card 1: Channel Overview Matrix (Span 12) -->
-      <section class="bento-card col-span-12">
-        <div class="card-header">
-          <div class="card-title-group">
-            <div class="card-icon">⚡</div>
-            <h2 class="card-title">Omni-Channel Synchronization Matrix</h2>
-          </div>
-          <span class="pill-badge">4 Channels Connected</span>
-        </div>
-        <div class="platform-grid">
-          <div class="platform-stat-card">
-            <span class="platform-stat-title">Tinder</span>
-            <span class="platform-stat-val">Swipe AI</span>
-            <span class="platform-stat-badge">● Bio Scoring & Hooks</span>
-          </div>
-          <div class="platform-stat-card">
-            <span class="platform-stat-title">Bumble</span>
-            <span class="platform-stat-val">First Move</span>
-            <span class="platform-stat-badge">● 24h Timer & Openers</span>
-          </div>
-          <div class="platform-stat-card">
-            <span class="platform-stat-title">WhatsApp</span>
-            <span class="platform-stat-val">Chat Flow</span>
-            <span class="platform-stat-badge">● Pacing & Date Close</span>
-          </div>
-          <div class="platform-stat-card">
-            <span class="platform-stat-title">Instagram</span>
-            <span class="platform-stat-val">DM & Stories</span>
-            <span class="platform-stat-badge">● Vibe & Aesthetic Match</span>
-          </div>
-        </div>
-      </section>
+    <!-- TAB 1: TINDER SWIPE ENGINE -->
+    <section id="tab-swipe" class="tab-content-panel active">
+      <div class="swipe-workspace">
+        <!-- Left: 3D Interactive Card Deck -->
+        <div>
+          <div class="card-deck-wrapper">
+            <div id="currentActiveCard" class="tinder-card">
+              <div class="card-inner-flip">
+                <!-- Front Face: Profile Display -->
+                <div class="card-face front">
+                  <img id="cardPhoto" src="" alt="Profile Photo" class="card-photo-img">
+                  <div class="card-gradient-scrim"></div>
+                  
+                  <div class="card-front-content">
+                    <div id="cardTags" class="card-tag-row"></div>
+                    
+                    <div class="card-name-line">
+                      <span id="cardName" class="card-name"></span>
+                      <span id="cardAge" class="card-age"></span>
+                      <span class="card-verified-icon" title="Verified Profile">✓</span>
+                    </div>
 
-      <!-- Bento Card 2: Profile Intelligence & Vibe Scorer (Span 8) -->
-      <section class="bento-card col-span-8">
-        <div class="card-header">
-          <div class="card-title-group">
-            <div class="card-icon">🎯</div>
-            <h2 class="card-title">Profile Evaluation & Vibe Diagnostics</h2>
-          </div>
-          <div class="platform-pills">
-            <button class="platform-btn active" data-platform="tinder">Tinder</button>
-            <button class="platform-btn" data-platform="bumble">Bumble</button>
-            <button class="platform-btn" data-platform="instagram">Instagram</button>
-            <button class="platform-btn" data-platform="whatsapp">WhatsApp</button>
-          </div>
-        </div>
+                    <div class="card-meta-line">
+                      <span id="cardRole"></span>
+                      <span>&bull;</span>
+                      <span id="cardDist"></span>
+                    </div>
 
-        <div class="form-group">
-          <label class="form-label" for="bioInput">Target Profile Bio & Context</label>
-          <textarea id="bioInput" class="input-textarea" rows="3">Coffee fanatic, alpine hiker, and weekend gallery explorer. Looking for someone who knows the best flat white in the city.</textarea>
-        </div>
+                    <p id="cardBio" class="card-bio-text"></p>
+                  </div>
+                </div>
 
-        <button id="analyzeBioBtn" class="action-btn">Run AI Deep Vibe Diagnostics</button>
+                <!-- Back Face: Instant Deep AI Diagnosis -->
+                <div class="card-face back">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
+                      <span style="font-size: 11px; font-weight: 700; color: var(--text-faint); text-transform: uppercase;">Deep AI Profile Audit</span>
+                      <span style="font-size: 11px; color: var(--accent-emerald);">Verified Perception Data</span>
+                    </div>
 
-        <div class="score-display-ring">
-          <div id="scoreValue" class="score-number">88</div>
-          <div class="score-info">
-            <span id="archetypeValue" class="archetype-pill">High-Energy Adventurer</span>
-            <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Excellent Conversational Potential</h3>
-            <p style="font-size: 12px; color: var(--text-secondary);">High engagement probability with multiple natural icebreaker angles.</p>
-          </div>
-        </div>
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                      <div id="aiScoreVal" style="font-family: var(--font-display); font-size: 38px; font-weight: 800; color: var(--tinder-pink);">94%</div>
+                      <div>
+                        <div id="aiArchetypeVal" style="font-size: 13px; font-weight: 700; color: #fff;">The Curated Aesthetician</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">High conversation responsiveness and aesthetic calibration.</div>
+                      </div>
+                    </div>
 
-        <div style="margin-top: 18px;">
-          <h4 style="font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 10px;">Strengths & Highlights</h4>
-          <div id="strengthsList">
-            <div class="list-item-clean"><div class="list-dot"></div>Clear conversational hooks with tangible interests</div>
-            <div class="list-item-clean"><div class="list-dot"></div>Optimized length with balanced intrigue and warmth</div>
-          </div>
-        </div>
+                    <div style="margin-bottom: 18px;">
+                      <div style="font-size: 12px; font-weight: 700; color: #34d399; margin-bottom: 8px;">Key Synergy Points</div>
+                      <div id="greenFlagsList"></div>
+                    </div>
 
-        <div style="margin-top: 18px;">
-          <h4 style="font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 10px;">Tailored High-Response Openers</h4>
-          <div id="openingsList">
-            <div class="icebreaker-card">
-              <span class="icebreaker-text">"If our first weekend had a highlight reel, what would lead the montage?"</span>
-              <button class="copy-mini-btn" data-copy-text="If our first weekend had a highlight reel, what would lead the montage?">Copy</button>
+                    <div>
+                      <div style="font-size: 12px; font-weight: 700; color: #fbbf24; margin-bottom: 8px;">Potential Caveats</div>
+                      <div id="redFlagsList"></div>
+                    </div>
+                  </div>
+
+                  <button class="control-btn btn-flip" onclick="document.getElementById('currentActiveCard').classList.remove('flipped')" style="width: 100%; margin-top: 16px;">
+                    Flip Back to Photos
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- Bento Card 3: Icebreaker Studio (Span 4) -->
-      <section class="bento-card col-span-4">
-        <div class="card-header">
-          <div class="card-title-group">
-            <div class="card-icon">✨</div>
-            <h2 class="card-title">Icebreaker Lab</h2>
+          <!-- Controls Bar Under Deck -->
+          <div class="swipe-controls-bar">
+            <button id="btnRewind" class="control-btn" title="Rewind Card (R)">↺</button>
+            <button id="btnPass" class="control-btn btn-pass" title="Pass (← Left Arrow)">✕</button>
+            <button id="btnSuperlike" class="control-btn btn-superlike" title="Superlike (↑ Up Arrow)">★</button>
+            <button id="btnLike" class="control-btn btn-like" title="Like (→ Right Arrow)">♥</button>
+            <button id="btnFlipCard" class="control-btn btn-flip" title="View AI Diagnosis (Space)">
+              <span>⚡ AI Diagnostics</span>
+            </button>
+          </div>
+          <div style="text-align: center; margin-top: 10px; font-size: 11px; color: var(--text-faint);">
+            Keyboard: &larr; Pass &bull; &rarr; Like &bull; &uarr; Superlike &bull; Space: Flip Card
           </div>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="toneSelector">Selected Tone</label>
-          <select id="toneSelector" class="input-textarea" style="min-height: 44px; padding: 8px 12px;">
-            <option value="witty">Witty & Playful</option>
-            <option value="flirty">Subtly Flirty</option>
-            <option value="direct">Direct & Confident</option>
-          </select>
-        </div>
-
-        <button id="generateIcebreakerBtn" class="action-btn" style="margin-bottom: 18px;">Generate Openers</button>
-
-        <div id="icebreakerContainer">
-          <div class="icebreaker-card">
-            <span class="icebreaker-text">"Your move: two truths and a wildly improbable travel tale?"</span>
-            <button class="copy-mini-btn" data-copy-text="Your move: two truths and a wildly improbable travel tale?">Copy</button>
-          </div>
-          <div class="icebreaker-card">
-            <span class="icebreaker-text">"I must admit, your bio set a dangerously high standard for our first exchange."</span>
-            <button class="copy-mini-btn" data-copy-text="I must admit, your bio set a dangerously high standard for our first exchange.">Copy</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Bento Card 4: WhatsApp & Instagram Chat Momentum Advisor (Span 12) -->
-      <section class="bento-card col-span-12">
-        <div class="card-header">
-          <div class="card-title-group">
-            <div class="card-icon">💬</div>
-            <h2 class="card-title">Conversation Flow & Date Escalation Advisor</h2>
-          </div>
-          <span class="pill-badge active">Live Sentiment Analysis</span>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px;">
-          <div>
-            <div class="chat-bubble-container">
-              <div class="chat-bubble inbound">Hey! I loved that exhibition you mentioned, were you there last weekend?</div>
-              <div class="chat-bubble outbound">Yes! It was incredible, especially the contemporary photography gallery.</div>
-              <div class="chat-bubble inbound">No way, photography is literally my favorite medium. We should grab a matcha and discuss!</div>
-            </div>
-            <button id="analyzeChatBtn" class="action-btn">Analyze Conversation Dynamics</button>
-          </div>
-
-          <div style="background: rgba(0,0,0,0.25); border-radius: 16px; padding: 18px; border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between;">
+        <!-- Right: AI Strategy & Custom Openers Breakdown -->
+        <div class="intelligence-breakdown-card">
+          <div class="section-hero-title">
             <div>
-              <span class="platform-stat-title">Engagement Index</span>
-              <div id="chatInterestMeter" style="font-size: 32px; font-weight: 800; color: #10b981; margin: 4px 0 10px;">88%</div>
-              <span class="platform-stat-title">Flow Diagnostic</span>
-              <div id="chatSentimentTag" style="font-size: 14px; color: var(--text-primary); font-weight: 600; margin-bottom: 12px;">High Warmth & Fast Latency</div>
-              <span class="platform-stat-title">Recommended Next Move</span>
-              <div id="chatNextActionTag" style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">High engagement detected. Propose a specific coffee or evening plan.</div>
+              <h2>Profile Match Intelligence</h2>
+              <p style="font-size: 13px; color: var(--text-muted);">Deep neural evaluation of tone, lifestyle indicators, and response likelihood.</p>
             </div>
-            <div style="font-size: 11px; color: var(--text-muted); margin-top: 14px;">End-to-end encrypted session. No private message tokens retained.</div>
+            <span class="tag-badge" style="background: rgba(253, 38, 125, 0.12); color: var(--tinder-pink); border-color: rgba(253, 38, 125, 0.25);">
+              Real-time Calibration
+            </span>
+          </div>
+
+          <!-- Metrics Row -->
+          <div class="metrics-pill-grid">
+            <div class="metric-pill">
+              <span class="metric-label">Conversational Surface</span>
+              <span class="metric-value">9.2 / 10</span>
+              <span class="metric-sub">Multiple tangible hooks</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-label">Date Friction Index</span>
+              <span class="metric-value">Low (18%)</span>
+              <span class="metric-sub">Open to in-person meetups</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-label">Response Probability</span>
+              <span class="metric-value">88%</span>
+              <span class="metric-sub">With calibrated opener</span>
+            </div>
+          </div>
+
+          <!-- Tailored High-Response Openers -->
+          <div class="openers-container">
+            <h3>Tailored High-Response Opening Gambits</h3>
+            <div id="openersList"></div>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer class="app-footer">
+    <!-- TAB 2: BUMBLE FIRST MOVE STUDIO -->
+    <section id="tab-bumble" class="tab-content-panel">
+      <div class="bumble-workspace">
+        <div class="bumble-panel">
+          <div class="bumble-timer-widget">
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--text-faint); font-weight: 700;">First Move Window</div>
+              <div id="bumbleTimerVal" class="timer-countdown">23:44:18</div>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+              Matches expire in 24 hours. The first message sets the entire dynamic of the conversation.
+            </div>
+          </div>
+
+          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Bumble Prompt Responders</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">Select her Bumble profile prompt to generate high-intrigue opening moves:</p>
+
+          <div class="opener-card" style="margin-bottom: 12px;">
+            <div class="opener-text-group">
+              <span class="tag-badge" style="color: var(--bumble-gold); margin-bottom: 6px;">Prompt: Two Truths and a Lie</span>
+              <p class="opener-quote">"I'm guessing the skydiving story is 100% fabricated, but the espresso machine obsession is tragically true."</p>
+              <p class="opener-rationale">Playfully targets a likely truth while challenging her to confirm.</p>
+            </div>
+            <button class="copy-pill-btn" data-copy="I'm guessing the skydiving story is 100% fabricated, but the espresso machine obsession is tragically true.">Copy</button>
+          </div>
+
+          <div class="opener-card" style="margin-bottom: 12px;">
+            <div class="opener-text-group">
+              <span class="tag-badge" style="color: var(--bumble-gold); margin-bottom: 6px;">Prompt: Best Travel Story</span>
+              <p class="opener-quote">"That photo looks like either a dream itinerary or a complete logistical disaster that became a classic story. Which was it?"</p>
+              <p class="opener-rationale">Validates adventurous spirit and invites storytelling.</p>
+            </div>
+            <button class="copy-pill-btn" data-copy="That photo looks like either a dream itinerary or a complete logistical disaster that became a classic story. Which was it?">Copy</button>
+          </div>
+        </div>
+
+        <div class="bumble-panel">
+          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Question Game Deck</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">Skip small talk entirely with low-pressure provocative questions:</p>
+
+          <div class="opener-card">
+            <div class="opener-text-group">
+              <p class="opener-quote">"Would you rather always have a 10/10 dinner with boring company, or mediocre street food with the most fascinating person alive?"</p>
+              <p class="opener-rationale">Reveals value hierarchy between comfort and social intrigue.</p>
+            </div>
+            <button class="copy-pill-btn" data-copy="Would you rather always have a 10/10 dinner with boring company, or mediocre street food with the most fascinating person alive?">Copy</button>
+          </div>
+
+          <div class="opener-card">
+            <div class="opener-text-group">
+              <p class="opener-quote">"What's one harmless opinion you hold that would instantly start a heated debate at a dinner party?"</p>
+              <p class="opener-rationale">Gives permission to be unfiltered and witty.</p>
+            </div>
+            <button class="copy-pill-btn" data-copy="What's one harmless opinion you hold that would instantly start a heated debate at a dinner party?">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONVERSATION COPILOT (WHATSAPP & INSTAGRAM) -->
+    <section id="tab-chat" class="tab-content-panel">
+      <div class="chat-copilot-grid">
+        <!-- Smartphone Device Mockup -->
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="phone-header">
+              <img id="chatContactAvatar" src="" alt="Contact" class="phone-avatar">
+              <div class="phone-contact-info">
+                <h4 id="chatContactName">Elena</h4>
+                <span>● Online</span>
+              </div>
+            </div>
+
+            <div id="chatMessagesBody" class="phone-messages-body"></div>
+
+            <div class="phone-input-bar">
+              <input id="phoneMockupInput" type="text" class="phone-input" placeholder="Type or paste incoming text...">
+              <button id="phoneMockupSendBtn" class="phone-send-btn">&uarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tactical Analysis Box -->
+        <div class="tactical-advice-box">
+          <div class="section-hero-title">
+            <div>
+              <h2>Chat Momentum & Escalation Copilot</h2>
+              <p style="font-size: 13px; color: var(--text-muted);">Real-time subtext decoding, pacing calibration, and date proposals.</p>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button class="scenario-select-btn active copy-pill-btn" data-scenario="momentum">Active Momentum</button>
+              <button class="scenario-select-btn copy-pill-btn" data-scenario="cold">Stalled / Low Effort</button>
+            </div>
+          </div>
+
+          <!-- Metrics Row -->
+          <div class="metrics-pill-grid">
+            <div class="metric-pill">
+              <span class="metric-label">Interest Meter</span>
+              <span id="chatInterestScore" class="metric-value" style="color: var(--whatsapp-green);">92%</span>
+              <span class="metric-sub">Fast latency & open prompts</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-label">Pacing Diagnostic</span>
+              <span id="chatMomentumText" class="metric-value" style="font-size: 16px;">Optimal Window</span>
+              <span class="metric-sub">Balanced message ratio</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-label">Recommended Action</span>
+              <span class="metric-value" style="font-size: 16px; color: var(--bumble-gold);">Escalate Date</span>
+              <span class="metric-sub">Transition off messaging app</span>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; margin-bottom: 24px;">
+            <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--text-faint); margin-bottom: 4px;">Strategic Advice</div>
+            <p id="chatAdviceParagraph" style="font-size: 13px; color: #e2e8f0; line-height: 1.5;"></p>
+          </div>
+
+          <!-- Goal Selector Buttons -->
+          <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase;">
+            Select Desired Outcome:
+          </div>
+          <div class="goal-selector-row">
+            <button class="goal-pill-btn active" data-goal="coffee">☕ Lock In Coffee / Drinks</button>
+            <button class="goal-pill-btn" data-goal="instagram">📸 Transition to Instagram</button>
+            <button class="goal-pill-btn" data-goal="banter">🎭 Playful Tension & Banter</button>
+          </div>
+
+          <!-- Suggested Tactical Replies -->
+          <div id="chatSuggestionsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STORY & BIO RADAR -->
+    <section id="tab-radar" class="tab-content-panel">
+      <div class="bumble-workspace">
+        <div class="bumble-panel">
+          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Instagram Story Reaction Engine</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+            Reacting to a story is the highest-converting DM entry point. Select story content:
+          </p>
+
+          <div class="opener-card">
+            <div class="opener-text-group">
+              <span class="tag-badge" style="color: var(--accent-cyan); margin-bottom: 6px;">Story: Travel / City Landscape</span>
+              <p class="opener-quote">"That viewpoint is unreal. Is that a hidden local trail or well-worth braving the tourist crowds?"</p>
+              <p class="opener-rationale">Respects the aesthetic while asking for practical insider perspective.</p>
+            </div>
+            <button class="copy-pill-btn" data-copy="That viewpoint is unreal. Is that a hidden local trail or well-worth braving the tourist crowds?">Copy</button>
+          </div>
+
+          <div class="opener-card">
+            <div class="opener-text-group">
+              <span class="tag-badge" style="color: var(--tinder-pink); margin-bottom: 6px;">Story: Specialty Cafe / Food</span>
+              <p class="opener-quote">"Okay, I need an honest review: aesthetic hype or did it actually live up to the coffee quality?"</p>
+              <p class="opener-rationale">Appeals to discernment and gives an easy hook to give an opinion.</p>
+            </div>
+            <button class="copy-pill-btn" data-copy="Okay, I need an honest review: aesthetic hype or did it actually live up to the coffee quality?">Copy</button>
+          </div>
+        </div>
+
+        <div class="bumble-panel">
+          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Bio Diagnostic & Improvement Lab</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+            Paste any bio to score intrigue, conversational surface area, and humor:
+          </p>
+
+          <textarea id="customBioInput" class="input-textarea" style="width: 100%; min-height: 90px; margin-bottom: 14px; background: rgba(0,0,0,0.4); color: #fff; padding: 12px; border-radius: 12px; border: 1px solid var(--border-subtle); outline: none;">Weekend road-tripper, architecture lover, and espresso snob. Looking for the best flat white in the city.</textarea>
+
+          <button class="action-btn" style="background: var(--tinder-gradient); padding: 12px; border-radius: 10px; border: none; color: #fff; font-weight: 700; width: 100%; cursor: pointer;" onclick="showToast('Bio Evaluated: 92/100 · High Intrigue')">
+            Audit & Optimize Bio
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Footer -->
+    <footer class="app-footer-clean">
       <div>
         <span>Copcatan AI &copy; 2026 </span>
-        <a href="https://11hopem.com" class="footer-link" target="_blank" rel="noopener">11Hopem</a>. All rights reserved.
+        <a href="https://11hopem.com" target="_blank" rel="noopener">11Hopem</a>. All rights reserved.
       </div>
       <div>
-        <span>Multi-Platform Suite: Web &middot; iOS &middot; Android</span>
+        <span>Multi-Platform Intelligence Engine &middot; Web &middot; iOS &middot; Android</span>
       </div>
     </footer>
   </div>
