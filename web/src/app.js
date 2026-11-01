@@ -2,219 +2,253 @@
 // Copyright (c) 2026 11Hopem. All rights reserved.
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Global App State
+  // Global Application State
   const state = {
-    activeTab: 'swipe',
+    lang: 'tr', // Default: Turkish per user instruction
+    activeTab: 'story',
     soundEnabled: true,
-    deckIndex: 0,
-    isCardFlipped: false,
-    chatScenario: 'momentum',
-    chatGoal: 'coffee',
-    savedItems: []
+    autopilotEnabled: true,
+    currentPlatform: 'instagram',
+    currentMood: 'flirty', // 'alpha', 'flirty', 'intellectual', 'mysterious', 'warm'
+    customInstruction: '',
+    selectedStoryId: 's1',
+    selectedProfileId: 'c1'
   };
 
-  // Curated Profile Deck
-  const profileDeck = [
+  // Dual-Language Localization Dictionary
+  const i18n = {
+    tr: {
+      appName: 'Çöpçatan AI',
+      appSubtitle: 'Otonom Flört & Sosyal Zeka Ajanı · Story Analizi · WP & DM Autopilot',
+      tabStory: '📸 Story Analizi',
+      tabStorySub: 'İlk Mesaj Avcısı',
+      tabAutopilot: '🤖 Otonom Chat Ajanı',
+      tabAutopilotSub: 'WP · Insta · Bumble · Tinder',
+      tabMood: '🎭 Ruh Hali & Komut',
+      tabMoodSub: 'Persona Yöneticisi',
+      tabCharacter: '🧬 Karakter Çıkartıcı',
+      tabCharacterSub: 'Geçmiş Sohbet Analizi',
+      engineOnline: 'Ajan Aktif',
+      autopilotActive: 'Otonom Autopilot Açık',
+      autopilotDesc: 'Gelen mesajları karaktere göre otomatik yanıtlar.',
+      moodTitle: 'Aktif Ruh Hali & Persona',
+      customPromptPlaceholder: 'Özel talimat ver (Örn: "Biraz soğuk yap", "Haftasonu Kadıköy\'de kahveye bağla")...',
+      applyBtn: 'Uygula',
+      sendBtn: 'Gönder',
+      typingStatus: 'Yapay zeka yanıtı hesaplıyor ve yazıyor...',
+      copyBtn: 'Mesajı Kopyala',
+      copiedToast: 'Panoya kopyalandı!'
+    },
+    en: {
+      appName: 'Copcatan AI',
+      appSubtitle: 'Autonomous Flirt & Social Intelligence Agent · Story Analysis · Autopilot',
+      tabStory: '📸 Story Radar',
+      tabStorySub: 'First Message Engine',
+      tabAutopilot: '🤖 Chat Autopilot',
+      tabAutopilotSub: 'WP · Insta · Bumble · Tinder',
+      tabMood: '🎭 Mood & Persona',
+      tabMoodSub: 'Dynamic Director',
+      tabCharacter: '🧬 Character Profiler',
+      tabCharacterSub: 'Chat DNA Extractor',
+      engineOnline: 'Agent Online',
+      autopilotActive: 'Autonomous Autopilot ON',
+      autopilotDesc: 'Automatically replies to incoming messages based on target persona.',
+      moodTitle: 'Active Mood & Persona',
+      customPromptPlaceholder: 'Inject instruction (e.g. "Act a bit distant", "Ask out for coffee this weekend")...',
+      applyBtn: 'Apply',
+      sendBtn: 'Send',
+      typingStatus: 'AI is analyzing tone and composing reply...',
+      copyBtn: 'Copy Message',
+      copiedToast: 'Copied to clipboard!'
+    }
+  };
+
+  // Preset Story Datasets (Realistic High-Conversion Dating Stories)
+  const stories = [
     {
-      id: 'p1',
-      name: 'Elena',
-      age: 26,
-      verified: true,
-      role: 'Architectural Designer',
-      distance: '3 km away',
-      anthem: 'Cigarettes After Sex - Apocalypse',
-      photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
-      tags: ['Architecture', 'Brutalism', 'Specialty Coffee', 'Vinyl'],
-      bio: 'Spending weekdays designing gallery spaces and weekends hunting for mid-century modern lamps or the perfect pour-over. Probably reading Calvino or planning a trip to Kyoto.',
-      ai: {
-        score: 94,
-        archetype: 'The Curated Aesthetician',
-        greenFlags: [
-          'High conversational surface: distinct aesthetic tastes and tangible passions.',
-          'Articulates specific hobbies rather than generic filler.',
-          'Demonstrates cultural curiosity with gallery and book references.'
-        ],
-        redFlags: [
-          'Might expect high aesthetic calibration on date locations.',
-          'Potential selective responder if opener feels generic.'
-        ],
-        openers: [
+      id: 's1',
+      title: 'Karaköy 3. Nesil Kahve & Kitap',
+      author: 'defne_ozkan',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+      image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
+      context: 'Masa üzerinde V60 pour-over kahve fincanı, açık Milan Kundera "Varolmanın Dayanılmaz Hafifliği" kitabı ve vintage Seiko saat.',
+      detectedDetails: ['V60 Chemex Filtre', 'Milan Kundera Kitabı', 'Karaköy Tarihi Mekan', 'Gözlük & Günlük'],
+      hooks: {
+        tr: [
           {
-            text: "Calvino and mid-century lamps? That is an elite combination. What's the rarest design piece you've stumbled upon lately?",
-            rationale: "Validates her specific intellectual niche without standard small talk."
+            text: "Milan Kundera ve V60 kombinasyonu... Masadaki estetik seviyesi tehlikeli derecede yüksek. Kitapta kaçıncı sayfadasın?",
+            rationale: "Gereksiz 'Çok güzelsin' iltifatından kaçınıp masadaki entelektüel detay üzerinden doğrudan sohbet açar."
           },
           {
-            text: "Big dilemma: brutalist concrete pavilions or minimalist timber courtyards?",
-            rationale: "Presents a playful binary choice in her exact domain of expertise."
+            text: "Karaköy'ün en iyi flat white'ını yapan yeri bulmuşsun gibi duruyor. Yanılıyor muyum?",
+            rationale: "Mekan bilgisine saygı gösterip fikir sorarak karşılık alma olasılığını %85'in üzerine çıkarır."
           },
           {
-            text: "Let's settle the pour-over debate: natural Ethiopian or washed Colombian?",
-            rationale: "Shows coffee fluency and prompts an immediate opinion."
+            text: "Büyük ikilem: Kundera'nın ağırlığı mı yoksa o kahvenin kafein oranı mı günü kurtarıyor?",
+            rationale: "Esprili ve zeki bir tezatlık kurarak merak uyandırır."
+          }
+        ],
+        en: [
+          {
+            text: "Milan Kundera and a pour-over brew... The aesthetic curation on that table is dangerously high. Which chapter are you on?",
+            rationale: "Targets intellectual hobbies without generic physical compliments."
+          },
+          {
+            text: "Looks like you found the premier hidden specialty spot in town. Was the brew as good as the framing?",
+            rationale: "Respects taste while prompting a casual opinion."
           }
         ]
       }
     },
     {
-      id: 'p2',
-      name: 'Maya',
-      age: 27,
-      verified: true,
-      role: 'Documentary Filmmaker',
-      distance: '5 km away',
-      anthem: 'Khruangbin - Texas Sun',
-      photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80',
-      tags: ['Film Photography', 'Documentaries', 'Bouldering', 'Indie Cinema'],
-      bio: 'Director of independent shorts. Usually found in darkrooms or hanging off bouldering walls. Looking for someone with strong opinions on 90s cinema and spontaneous road trip stamina.',
-      ai: {
-        score: 89,
-        archetype: 'The Cinematic Adventurer',
-        greenFlags: [
-          'High physical and creative energy balance.',
-          'Invites debate with "strong opinions on cinema".',
-          'High potential for dynamic, active first dates.'
-        ],
-        redFlags: [
-          'Frequent production shoots might require asynchronous pacing.',
-          'High screen-fatigue during edit seasons.'
-        ],
-        openers: [
+      id: 's2',
+      title: 'Ege / Cunda Gün Batımı & Kokteyl',
+      author: 'selin.k',
+      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
+      image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+      context: 'Taş sokak manzarası, masada Negroni kadehi, arkada deniz üzerinde batmakta olan altın sarısı güneş.',
+      detectedDetails: ['Cunda Taş Evleri', 'Altın Saat (Golden Hour)', 'Klasik Negroni', 'Akdeniz Havası'],
+      hooks: {
+        tr: [
           {
-            text: "Rate this proposal: 35mm film camera challenge at an indie bookstore, loser buys the matchas?",
-            rationale: "Proposes an active, memorable first date framework."
+            text: "O Negroni ve gün batımı manzarası şu an İstanbul trafiğindeki herkese haksızlık yalnız haha. Taş sokaklar Cunda mı?",
+            rationale: "Hafif kıskançlık ve mizah dozuyla sıcak bir tatil muhabbeti başlatır."
           },
           {
-            text: "Controversial cinema question to start us off: what movie does everyone love that you think is completely overrated?",
-            rationale: "Directly plays into her bio's invitation for strong opinions."
-          },
+            text: "Kareye 10 üzerinden 10 verdim. Sırada deniz ürünleri mi var yoksa gece yürüyüşü mü?",
+            rationale: "Planı tahmin ederek karşı tarafa akıcı bir pas atar."
+          }
+        ],
+        en: [
           {
-            text: "Documentary filmmaker and boulderer: which sport requires more patience, framing shots or solving V5 problems?",
-            rationale: "Synthesizes both of her bio points into a sharp question."
+            text: "That sunset frame and cocktail is officially unfair to the rest of the working world haha. Where is that hidden gem?",
+            rationale: "Playful light jealousy creates immediate rapport."
           }
         ]
       }
     },
     {
-      id: 'p3',
-      name: 'Sofia',
-      age: 25,
-      verified: false,
-      role: 'Pastry Chef & Founder',
-      distance: '7 km away',
-      anthem: 'Leon Bridges - Texas Sun',
-      photo: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80',
-      tags: ['Culinary Arts', 'Sourdough', 'Farmers Markets', 'Ceramics'],
-      bio: 'Waking up at 5am to laminate croissants is my idea of meditation. I can bake you the best pistachio financier in the country if you can keep up with my witty banter.',
-      ai: {
-        score: 91,
-        archetype: 'The Passionate Artisan',
-        greenFlags: [
-          'Warm, grounded sensory passion with high dedication.',
-          'Playful challenge embedded ("if you can keep up with my banter").',
-          'Clear morning lifestyle rhythm.'
-        ],
-        redFlags: [
-          'Early sleep schedule makes late-night cocktail dates difficult.',
-          'High weekend work commitments.'
-        ],
-        openers: [
+      id: 's3',
+      title: 'Indie Konseri / Akustik Sahne',
+      author: 'melis_kaya',
+      avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80',
+      image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80',
+      context: 'Loş neon ışıklı akustik kulüp, sahnede elektro gitar ve vintage Fender amfi, arkada çalan şarkı etiketi.',
+      detectedDetails: ['Canlı Akustik Sahne', 'Fender Stratocaster', 'Loş Neon Atmosfer', 'Indie Rock'],
+      hooks: {
+        tr: [
           {
-            text: "A pistachio financier challenge? That is a bold promise. What's the secret: browned butter or quality of the nuts?",
-            rationale: "Acknowledge the challenge playfully while proving you know pastry nuance."
+            text: "Sahnedeki vintage Fender'ı görünce çalınan parçayı sormak zorunda kaldım. Setlist nasıl gidiyor?",
+            rationale: "Müzik ekipmanı detayı vererek diğer 50 kişinin attığı 'İyi eğlenceler' mesajından anında ayrışır."
           },
           {
-            text: "I accept the banter challenge. First round: what pastry is genuinely overrated?",
-            rationale: "Leans into her competitive hook immediately."
-          },
+            text: "Canlı performans enerjisi buradan bile geçti. Grup kimdi?",
+            rationale: "Kısa, net ve yapmacıksız merak sorusu."
+          }
+        ],
+        en: [
           {
-            text: "5 AM bakery hours earn immense respect. What's your survival playlist when the ovens fire up?",
-            rationale: "Empathetic curiosity about her daily reality."
+            text: "Spotted that vintage Fender on stage. How is the setlist treating you tonight?",
+            rationale: "Distinguishes from 50 generic 'have fun' DMs by noting real equipment."
           }
         ]
       }
     }
   ];
 
-  // Pre-loaded Chat Scenarios for Copilot
-  const chatScenarios = {
-    momentum: {
-      name: 'High Momentum (Ready for Date)',
-      partner: 'Elena',
+  // Character Profiles Extracted from Chat History
+  const characterProfiles = [
+    {
+      id: 'c1',
+      name: 'Defne',
+      age: 26,
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-      messages: [
-        { sender: 'them', text: "Honestly loved that gallery exhibition you mentioned. I stayed for almost two hours!", time: "18:42" },
-        { sender: 'me', text: "Right? The light installation in the back pavilion blew my mind.", time: "18:44" },
-        { sender: 'them', text: "Yes! And the sound design was hypnotic. We clearly have the exact same taste in design haha", time: "18:46" }
-      ],
-      metrics: {
-        interest: 92,
-        momentum: 'Optimal Escalation Window',
-        sentiment: 'High Warmth & Alignment',
-        advice: 'Mutual interest is proven. Do not prolong small talk. Transition naturally into a coffee or drink proposal.'
+      dna: {
+        attachment: 'Kaçınan & Bağımsız (Dismissive Avoidant)',
+        mbti: 'INTJ / Mimar',
+        vulnerability: 'Aşırı ilgi gösterildiğinde geri çekiliyor; meydan okuyan ve entelektüel laf sokmalara yanıt veriyor.',
+        interests: 'Mimarlık, Sanat Galerileri, Nitelikli Kahve, Caz',
+        recommendedTactic: 'Asla peş peşe mesaj atma. Mesaj boyunu onunkinden 1-2 kelime kısa tut. Rahat ve kendinden emin takıl.',
+        donots: 'Sürekli iltifat etme, "Nerelerdesin" diye hesap sorma, klasik aşk sözleri kullanma.'
       },
-      suggestions: {
-        coffee: [
-          {
-            text: "Since our taste is proven to align: there is a quiet coffee bar right next to the design museum. Drinks there this Thursday?",
-            reason: "Capitalizes on shared taste with a specific, low-friction invitation."
-          },
-          {
-            text: "We should definitely compare notes in person. Are you free for an espresso after work tomorrow or Thursday?",
-            reason: "Gives two clear options, making a 'yes' simple."
-          }
-        ],
-        instagram: [
-          {
-            text: "I have to send you the sketch of the new pavilion. What's your Instagram?",
-            reason: "Natural context-based bridge to social media."
-          }
-        ],
-        banter: [
-          {
-            text: "Careful now, having the exact same taste means we might end up bidding on the same vintage furniture.",
-            reason: "Playful teasing that maintains tension."
-          }
-        ]
+      chatLog: [
+        { sender: 'them', text: "Hafta sonu Moda'daki yeni çağdaş sergiyi gezdim, fena değildi.", time: "14:20" },
+        { sender: 'me', text: "Hangi küratörün işiydi? Genelde o galeri kavramsal işlerde biraz abartıyor.", time: "14:24" },
+        { sender: 'them', text: "Aynen öyle! Tam olarak düşündüğümü söyledin haha. Ses yerleştirmesi hariç çoğu içi boştu.", time: "14:25" }
+      ]
+    },
+    {
+      id: 'c2',
+      name: 'Selin',
+      age: 25,
+      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
+      dna: {
+        attachment: 'Kaygılı-Flörtöz (Anxious-Preoccupied)',
+        mbti: 'ENFP / Şampiyon',
+        vulnerability: 'Geç cevap verildiğinde merakı katlanıyor; esprili dalga geçildiğinde kahkahalarla sohbete bağlanıyor.',
+        interests: 'Elektronik Müzik, Ege Tatilleri, Gastronomi, Pilates',
+        recommendedTactic: 'Cevap verme süreni biraz uzat. Tatlı sert takıl ("Sen hep böyle sabırsız mısın?"). Hemen buluşma teklif et.',
+        donots: 'Sıkıcı günlük soru sorma ("Günün nasıl geçti"), monoton olma.'
+      },
+      chatLog: [
+        { sender: 'them', text: "Selam! Bugün toplantıdan toplantıya koştum bittim resmen 😴", time: "19:10" },
+        { sender: 'me', text: "Büyük bir şirket draması kokusu alıyorum. Kahve molası bile vermedin mi?", time: "19:35" },
+        { sender: 'them', text: "Veremedim ki! Anlatsam şok olursun o derece.", time: "19:36" }
+      ]
+    }
+  ];
+
+  // Dynamic Mood Response Generator Engine
+  const moodStrategies = {
+    alpha: {
+      label: '🔥 Alfa & Özgüvenli',
+      modifier: 'Kovalayan değil, kendine güvenen, net ve peşinden koşturmayan ton.',
+      generateReply: (context, userGoal) => {
+        if (userGoal === 'coffee') {
+          return "Bu hafta yoğunum ama Perşembe 18:30 gibi Moda tarafında iyi bir espresso için 45 dakikam var. Uyarsa bana katıl.";
+        }
+        return "Fazla diplomatik cevap verdin. Samimi fikrini duymak isterim.";
       }
     },
-    cold: {
-      name: 'Stalled / Slow Responder',
-      partner: 'Chloe',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
-      messages: [
-        { sender: 'me', text: "How was your weekend hiking trip? Did the weather hold up?", time: "Saturday" },
-        { sender: 'them', text: "It was nice thanks! Pretty tired though.", time: "Sunday" }
-      ],
-      metrics: {
-        interest: 54,
-        momentum: 'Declining / Low Effort',
-        sentiment: 'Polite but Guarded',
-        advice: 'Do not ask another interview question. Break the pattern with an intriguing statement or playfully call out the energy.'
-      },
-      suggestions: {
-        coffee: [
-          {
-            text: "Sounds like a weekend recovery is in order. Let's grab a low-key coffee later in the week once you've recharged.",
-            reason: "Acknowledges fatigue without pressure."
-          }
-        ],
-        banter: [
-          {
-            text: "That was the most diplomatic answer I've ever read haha. What was the real disaster on the trail?",
-            reason: "Humorously teases the guarded response to provoke a genuine story."
-          },
-          {
-            text: "I sense a survival story behind that 'pretty tired'. Tell me you didn't run into a bear.",
-            reason: "Exaggerated playfulness prompts elaboration."
-          }
-        ]
+    flirty: {
+      label: '😏 Flörtöz & İğneleyici',
+      modifier: 'Hafif dalga geçen, merak uyandıran, tatlı rekabet yaratan ton.',
+      generateReply: (context, userGoal) => {
+        if (userGoal === 'coffee') {
+          return "Bu kadar ortak zevk tesadüf olamaz. Bir kahve borcun var, Perşembe mi Cuma mı kapatıyorsun hesabı?";
+        }
+        return "Sen hep böyle iddialı mısın yoksa bana mı denk geldi?";
+      }
+    },
+    intellectual: {
+      label: '🧠 Zeki & Entelektüel',
+      modifier: 'Kültürlü, sanatsal referanslı, yüzeysellikten uzak derin ton.',
+      generateReply: (context, userGoal) => {
+        if (userGoal === 'coffee') {
+          return "Bu konuyu mesajla tartışırsak sabaha kadar yazarız. Kadıköy'deki o sessiz plakçının yanındaki kafede yüzyüze tartışalım?";
+        }
+        return "Çok doğru bir açıdan yakaladın. Çoğu insan o detayı fark etmeden geçerdi.";
+      }
+    },
+    mysterious: {
+      label: '❄️ Gizemli & Mesafeli',
+      modifier: 'Az konuşan, aynalama taktiği uygulayan, karşı tarafı konuşturan ton.',
+      generateReply: (context, userGoal) => {
+        return "İlginç bir yaklaşım. Detayını merak ettim doğrusu.";
+      }
+    },
+    warm: {
+      label: '☕ Rahat & Samimi',
+      modifier: 'Dinleyen, içten, samimi ve pozitif iletişim dili.',
+      generateReply: (context, userGoal) => {
+        return "Bunu duymak çok keyifli. Birlikte bir kahve içip uzun uzun konuşmalıyız mutlaka!";
       }
     }
   };
 
-  // Synthesized Web Audio Sound Effects
+  // Synthesized Web Audio
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-  function playSound(type) {
+  function playBeep(type) {
     if (!state.soundEnabled || !audioCtx) return;
     if (audioCtx.state === 'suspended') audioCtx.resume();
 
@@ -222,63 +256,61 @@ document.addEventListener('DOMContentLoaded', () => {
     const gain = audioCtx.createGain();
     osc.connect(gain);
     gain.connect(audioCtx.destination);
-
     const now = audioCtx.currentTime;
 
     if (type === 'click') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(600, now);
-      osc.frequency.exponentialRampToValueAtTime(200, now + 0.05);
+      osc.frequency.setValueAtTime(540, now);
+      osc.frequency.exponentialRampToValueAtTime(220, now + 0.05);
       gain.gain.setValueAtTime(0.08, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
       osc.start(now);
       osc.stop(now + 0.05);
-    } else if (type === 'like') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(440, now);
-      osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-      osc.start(now);
-      osc.stop(now + 0.12);
-    } else if (type === 'pass') {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(280, now);
-      osc.frequency.exponentialRampToValueAtTime(140, now + 0.1);
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-      osc.start(now);
-      osc.stop(now + 0.1);
-    } else if (type === 'copy') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.setValueAtTime(659.25, now + 0.07);
+    } else if (type === 'msg') {
+      osc.frequency.setValueAtTime(400, now);
+      osc.frequency.setValueAtTime(600, now + 0.08);
       gain.gain.setValueAtTime(0.1, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
       osc.start(now);
-      osc.stop(now + 0.2);
+      osc.stop(now + 0.18);
     }
   }
 
-  // Toast Notification
-  function showToast(message) {
-    let toast = document.getElementById('globalToast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.id = 'globalToast';
-      toast.className = 'toast-notification';
-      document.body.appendChild(toast);
+  // Toast
+  function showToast(msg) {
+    let t = document.getElementById('globalToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'globalToast';
+      t.className = 'toast-notification';
+      document.body.appendChild(t);
     }
-    toast.textContent = message;
-    toast.classList.add('show');
-    playSound('copy');
-
-    setTimeout(() => {
-      toast.classList.remove('show');
-    }, 2200);
+    t.textContent = msg;
+    t.classList.add('show');
+    playBeep('msg');
+    setTimeout(() => t.classList.remove('show'), 2200);
   }
 
-  // Tab Switching Logic
+  // Language Switcher
+  const langBtn = document.getElementById('langToggleBtn');
+  function updateLanguage() {
+    const textDict = i18n[state.lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (textDict[key]) el.textContent = textDict[key];
+    });
+    if (langBtn) langBtn.textContent = state.lang === 'tr' ? '🇹🇷 TR' : '🇬🇧 EN';
+    renderStoryView();
+    renderChatMessages();
+    renderCharacterView();
+  }
+
+  langBtn?.addEventListener('click', () => {
+    state.lang = state.lang === 'tr' ? 'en' : 'tr';
+    updateLanguage();
+    showToast(state.lang === 'tr' ? 'Türkçe Dili Aktif' : 'English Mode Activated');
+  });
+
+  // Tab Navigation
   const tabBtns = document.querySelectorAll('.nav-tab-btn');
   const tabPanels = document.querySelectorAll('.tab-content-panel');
 
@@ -286,209 +318,81 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.tab;
       state.activeTab = target;
-
       tabBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-
-      tabPanels.forEach(p => {
-        if (p.id === `tab-${target}`) {
-          p.classList.add('active');
-        } else {
-          p.classList.remove('active');
-        }
-      });
-      playSound('click');
+      tabPanels.forEach(p => p.classList.toggle('active', p.id === `tab-${target}`));
+      playBeep('click');
     });
   });
 
-  // Sound Toggle Button
-  const soundBtn = document.getElementById('soundToggleBtn');
-  if (soundBtn) {
-    soundBtn.addEventListener('click', () => {
-      state.soundEnabled = !state.soundEnabled;
-      soundBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
-      showToast(state.soundEnabled ? 'Sound Effects Enabled' : 'Sound Effects Muted');
-    });
-  }
+  // Sound Toggle
+  document.getElementById('soundToggleBtn')?.addEventListener('click', function() {
+    state.soundEnabled = !state.soundEnabled;
+    this.textContent = state.soundEnabled ? '🔊' : '🔇';
+    showToast(state.soundEnabled ? 'Sesler Açık' : 'Sesler Kapatıldı');
+  });
 
-  // RENDER TINDER DECK
-  function renderTinderDeck() {
-    const cardEl = document.getElementById('currentActiveCard');
-    if (!cardEl) return;
+  // Autopilot Toggle
+  const autopilotCheckbox = document.getElementById('autopilotToggle');
+  autopilotCheckbox?.addEventListener('change', (e) => {
+    state.autopilotEnabled = e.target.checked;
+    showToast(state.autopilotEnabled ? 'Otonom Autopilot Açıldı' : 'Manuel Moda Geçildi');
+  });
 
-    const profile = profileDeck[state.deckIndex % profileDeck.length];
+  // RENDER: STORY ANALYZER
+  function renderStoryView() {
+    const story = stories.find(s => s.id === state.selectedStoryId) || stories[0];
+    const imgEl = document.getElementById('storyMockupImg');
+    const avatarEl = document.getElementById('storyAuthorAvatar');
+    const authorEl = document.getElementById('storyAuthorName');
+    const tagsEl = document.getElementById('storyDetectedTags');
+    const hooksContainer = document.getElementById('storyGeneratedHooks');
 
-    // Front Face
-    const photoEl = document.getElementById('cardPhoto');
-    const nameEl = document.getElementById('cardName');
-    const ageEl = document.getElementById('cardAge');
-    const roleEl = document.getElementById('cardRole');
-    const distEl = document.getElementById('cardDist');
-    const bioEl = document.getElementById('cardBio');
-    const tagsContainer = document.getElementById('cardTags');
+    if (imgEl) imgEl.src = story.image;
+    if (avatarEl) avatarEl.src = story.avatar;
+    if (authorEl) authorEl.textContent = `@${story.author}`;
 
-    if (photoEl) photoEl.src = profile.photo;
-    if (nameEl) nameEl.textContent = profile.name;
-    if (ageEl) ageEl.textContent = profile.age;
-    if (roleEl) roleEl.textContent = profile.role;
-    if (distEl) distEl.textContent = profile.distance;
-    if (bioEl) bioEl.textContent = profile.bio;
-
-    if (tagsContainer) {
-      tagsContainer.innerHTML = profile.tags.map(t => `<span class="tag-badge">#${t}</span>`).join('');
+    if (tagsEl) {
+      tagsEl.innerHTML = story.detectedDetails.map(d => `<span class="tag-badge">🔍 ${d}</span>`).join('');
     }
 
-    // Back Face & AI Diagnostics Panel
-    const scoreVal = document.getElementById('aiScoreVal');
-    const archetypeVal = document.getElementById('aiArchetypeVal');
-    const greenFlagsContainer = document.getElementById('greenFlagsList');
-    const redFlagsContainer = document.getElementById('redFlagsList');
-    const openersContainer = document.getElementById('openersList');
-
-    if (scoreVal) scoreVal.textContent = `${profile.ai.score}%`;
-    if (archetypeVal) archetypeVal.textContent = profile.ai.archetype;
-
-    if (greenFlagsContainer) {
-      greenFlagsContainer.innerHTML = profile.ai.greenFlags.map(f => `
-        <div class="flag-item">
-          <div class="flag-dot green"></div>
-          <span>${f}</span>
-        </div>
-      `).join('');
-    }
-
-    if (redFlagsContainer) {
-      redFlagsContainer.innerHTML = profile.ai.redFlags.map(f => `
-        <div class="flag-item">
-          <div class="flag-dot amber"></div>
-          <span>${f}</span>
-        </div>
-      `).join('');
-    }
-
-    if (openersContainer) {
-      openersContainer.innerHTML = profile.ai.openers.map((op, idx) => `
+    const currentHooks = story.hooks[state.lang] || story.hooks.tr;
+    if (hooksContainer) {
+      hooksContainer.innerHTML = currentHooks.map(h => `
         <div class="opener-card">
           <div class="opener-text-group">
-            <p class="opener-quote">"${op.text}"</p>
-            <p class="opener-rationale">Tactical insight: ${op.rationale}</p>
+            <p class="opener-quote">"${h.text}"</p>
+            <p class="opener-rationale">💡 Taktik: ${h.rationale}</p>
           </div>
-          <button class="copy-pill-btn" data-copy="${op.text}">Copy Hook</button>
+          <button class="copy-pill-btn" data-copy="${h.text}">${i18n[state.lang].copyBtn}</button>
         </div>
       `).join('');
     }
-
-    // Reset card state
-    cardEl.classList.remove('flipped');
-    cardEl.style.transform = 'translate(0, 0) rotate(0deg)';
-    state.isCardFlipped = false;
   }
 
-  // SWIPE ACTIONS
-  function triggerSwipe(direction) {
-    const cardEl = document.getElementById('currentActiveCard');
-    if (!cardEl) return;
-
-    if (direction === 'like') {
-      playSound('like');
-      cardEl.style.transform = 'translate(120%, 40px) rotate(24deg)';
-      showToast(`Liked ${profileDeck[state.deckIndex % profileDeck.length].name}!`);
-    } else if (direction === 'pass') {
-      playSound('pass');
-      cardEl.style.transform = 'translate(-120%, 40px) rotate(-24deg)';
-      showToast(`Passed profile.`);
-    } else if (direction === 'superlike') {
-      playSound('like');
-      cardEl.style.transform = 'translate(0, -120%) scale(1.05)';
-      showToast(`Superliked ${profileDeck[state.deckIndex % profileDeck.length].name}!`);
-    }
-
-    setTimeout(() => {
-      state.deckIndex++;
-      renderTinderDeck();
-    }, 280);
-  }
-
-  function toggleFlip() {
-    const cardEl = document.getElementById('currentActiveCard');
-    if (!cardEl) return;
-    state.isCardFlipped = !state.isCardFlipped;
-    cardEl.classList.toggle('flipped', state.isCardFlipped);
-    playSound('click');
-  }
-
-  // Bind Buttons
-  document.getElementById('btnPass')?.addEventListener('click', () => triggerSwipe('pass'));
-  document.getElementById('btnLike')?.addEventListener('click', () => triggerSwipe('like'));
-  document.getElementById('btnSuperlike')?.addEventListener('click', () => triggerSwipe('superlike'));
-  document.getElementById('btnFlipCard')?.addEventListener('click', toggleFlip);
-  document.getElementById('btnRewind')?.addEventListener('click', () => {
-    if (state.deckIndex > 0) {
-      state.deckIndex--;
-      renderTinderDeck();
-      playSound('click');
-      showToast('Restored previous card');
-    }
+  // Story Preset Selection
+  document.querySelectorAll('.preset-story-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset-story-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.selectedStoryId = btn.dataset.storyId;
+      renderStoryView();
+      playBeep('click');
+    });
   });
 
-  // Global Clipboard Event Delegation
-  document.addEventListener('click', (e) => {
-    const copyTarget = e.target.closest('[data-copy]');
-    if (copyTarget) {
-      const text = copyTarget.getAttribute('data-copy');
-      navigator.clipboard.writeText(text).then(() => {
-        const orig = copyTarget.textContent;
-        copyTarget.textContent = 'Copied!';
-        showToast(`Copied to clipboard: "${text.substring(0, 36)}..."`);
-        setTimeout(() => { copyTarget.textContent = orig; }, 1500);
-      });
-    }
-  });
+  // RENDER: CHAT AUTOPILOT
+  function renderChatMessages() {
+    const char = characterProfiles.find(c => c.id === state.selectedProfileId) || characterProfiles[0];
+    const bodyEl = document.getElementById('agentMessagesBody');
+    const nameEl = document.getElementById('agentContactName');
+    const avatarEl = document.getElementById('agentContactAvatar');
 
-  // KEYBOARD NAVIGATION SHORTCUTS
-  document.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-
-    if (e.key === 'ArrowLeft') {
-      triggerSwipe('pass');
-    } else if (e.key === 'ArrowRight') {
-      triggerSwipe('like');
-    } else if (e.key === 'ArrowUp') {
-      triggerSwipe('superlike');
-    } else if (e.code === 'Space') {
-      e.preventDefault();
-      toggleFlip();
-    }
-  });
-
-  // BUMBLE 24H COUNTDOWN TIMER SIMULATOR
-  let bumbleSeconds = 23 * 3600 + 44 * 60 + 18;
-  const timerDisplay = document.getElementById('bumbleTimerVal');
-
-  setInterval(() => {
-    if (bumbleSeconds > 0) {
-      bumbleSeconds--;
-      const hours = Math.floor(bumbleSeconds / 3600);
-      const mins = Math.floor((bumbleSeconds % 3600) / 60);
-      const secs = bumbleSeconds % 60;
-      if (timerDisplay) {
-        timerDisplay.textContent = `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-      }
-    }
-  }, 1000);
-
-  // CHAT COPILOT SCENARIO LOGIC
-  function renderChatScenario() {
-    const scenario = chatScenarios[state.chatScenario] || chatScenarios.momentum;
-    const bodyEl = document.getElementById('chatMessagesBody');
-    const avatarEl = document.getElementById('chatContactAvatar');
-    const nameEl = document.getElementById('chatContactName');
-
-    if (avatarEl) avatarEl.src = scenario.avatar;
-    if (nameEl) nameEl.textContent = scenario.partner;
+    if (nameEl) nameEl.textContent = `${char.name} (${char.dna.attachment.split(' ')[0]})`;
+    if (avatarEl) avatarEl.src = char.avatar;
 
     if (bodyEl) {
-      bodyEl.innerHTML = scenario.messages.map(m => `
+      bodyEl.innerHTML = char.chatLog.map(m => `
         <div class="msg-bubble ${m.sender}">
           ${m.text}
           <span class="msg-time">${m.time}</span>
@@ -496,83 +400,146 @@ document.addEventListener('DOMContentLoaded', () => {
       `).join('');
       bodyEl.scrollTop = bodyEl.scrollHeight;
     }
-
-    // Update Tactical Advice
-    const interestMeter = document.getElementById('chatInterestScore');
-    const momentumTag = document.getElementById('chatMomentumText');
-    const adviceText = document.getElementById('chatAdviceParagraph');
-    const suggestionsBox = document.getElementById('chatSuggestionsContainer');
-
-    if (interestMeter) interestMeter.textContent = `${scenario.metrics.interest}%`;
-    if (momentumTag) momentumTag.textContent = scenario.metrics.momentum;
-    if (adviceText) adviceText.textContent = scenario.metrics.advice;
-
-    const goalOptions = scenario.suggestions[state.chatGoal] || scenario.suggestions.coffee || [];
-    if (suggestionsBox) {
-      suggestionsBox.innerHTML = goalOptions.map(opt => `
-        <div class="opener-card">
-          <div class="opener-text-group">
-            <p class="opener-quote">"${opt.text}"</p>
-            <p class="opener-rationale">${opt.reason}</p>
-          </div>
-          <button class="copy-pill-btn" data-copy="${opt.text}">Use Reply</button>
-        </div>
-      `).join('');
-    }
   }
 
-  // Scenario Buttons
-  document.querySelectorAll('.scenario-select-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.scenario-select-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.chatScenario = btn.dataset.scenario;
-      renderChatScenario();
-      playSound('click');
-    });
-  });
+  // Trigger Autonomous AI Reply in Chat
+  function triggerAutonomousReply() {
+    if (!state.autopilotEnabled) return;
 
-  // Goal Buttons
-  document.querySelectorAll('.goal-pill-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.goal-pill-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.chatGoal = btn.dataset.goal;
-      renderChatScenario();
-      playSound('click');
-    });
-  });
+    const bodyEl = document.getElementById('agentMessagesBody');
+    if (!bodyEl) return;
 
-  // Interactive Message Send inside Phone Mockup
-  const phoneInput = document.getElementById('phoneMockupInput');
-  const phoneSendBtn = document.getElementById('phoneMockupSendBtn');
+    // Show typing status indicator
+    const typingBubble = document.createElement('div');
+    typingBubble.className = 'msg-bubble typing';
+    typingBubble.id = 'aiTypingIndicator';
+    typingBubble.textContent = i18n[state.lang].typingStatus;
+    bodyEl.appendChild(typingBubble);
+    bodyEl.scrollTop = bodyEl.scrollHeight;
 
-  function sendPhoneMessage() {
+    setTimeout(() => {
+      typingBubble.remove();
+      const moodConfig = moodStrategies[state.currentMood] || moodStrategies.flirty;
+      
+      let replyText = moodConfig.generateReply(state.customInstruction, 'coffee');
+      if (state.customInstruction) {
+        replyText = `(Özel Talimat Uygulandı): ${replyText}`;
+      }
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      bodyEl.innerHTML += `
+        <div class="msg-bubble me">
+          ${replyText}
+          <span class="msg-time">${timeStr}</span>
+        </div>
+      `;
+      bodyEl.scrollTop = bodyEl.scrollHeight;
+      playBeep('msg');
+      showToast('Otonom yanıt gönderildi!');
+    }, 1800);
+  }
+
+  // User Manual Message Input
+  const phoneInput = document.getElementById('agentMockupInput');
+  const phoneSendBtn = document.getElementById('agentMockupSendBtn');
+
+  function handleUserMessageSubmit() {
     const text = phoneInput?.value?.trim();
     if (!text) return;
 
-    const bodyEl = document.getElementById('chatMessagesBody');
+    const bodyEl = document.getElementById('agentMessagesBody');
     if (bodyEl) {
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       bodyEl.innerHTML += `
-        <div class="msg-bubble me">
+        <div class="msg-bubble them">
           ${text}
           <span class="msg-time">${timeStr}</span>
         </div>
       `;
       bodyEl.scrollTop = bodyEl.scrollHeight;
       phoneInput.value = '';
-      playSound('click');
+      playBeep('click');
+
+      // Trigger automatic AI reply based on mood
+      triggerAutonomousReply();
     }
   }
 
-  phoneSendBtn?.addEventListener('click', sendPhoneMessage);
+  phoneSendBtn?.addEventListener('click', handleUserMessageSubmit);
   phoneInput?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') sendPhoneMessage();
+    if (e.key === 'Enter') handleUserMessageSubmit();
   });
 
-  // INITIALIZE FIRST RENDER
-  renderTinderDeck();
-  renderChatScenario();
+  // Mood Chip Controls
+  document.querySelectorAll('.mood-chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mood-chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.currentMood = btn.dataset.mood;
+      const moodConfig = moodStrategies[state.currentMood];
+      showToast(`Ruh Hali Değişti: ${moodConfig.label}`);
+      playBeep('click');
+    });
+  });
+
+  // Custom Prompt Instruction Apply
+  const customInput = document.getElementById('customInstructionInput');
+  const applyPromptBtn = document.getElementById('applyInstructionBtn');
+
+  applyPromptBtn?.addEventListener('click', () => {
+    const val = customInput?.value?.trim() || '';
+    state.customInstruction = val;
+    showToast(`Yeni Talimat Kilitlendi: "${val.substring(0, 30)}..."`);
+    playBeep('click');
+  });
+
+  // RENDER: CHARACTER PROFILER
+  function renderCharacterView() {
+    const char = characterProfiles.find(c => c.id === state.selectedProfileId) || characterProfiles[0];
+    const nameEl = document.getElementById('dnaProfileName');
+    const attachmentEl = document.getElementById('dnaAttachment');
+    const mbtiEl = document.getElementById('dnaMbti');
+    const vulnEl = document.getElementById('dnaVulnerability');
+    const tacticEl = document.getElementById('dnaTactic');
+    const donotsEl = document.getElementById('dnaDoNots');
+
+    if (nameEl) nameEl.textContent = `${char.name}, ${char.age}`;
+    if (attachmentEl) attachmentEl.textContent = char.dna.attachment;
+    if (mbtiEl) mbtiEl.textContent = char.dna.mbti;
+    if (vulnEl) vulnEl.textContent = char.dna.vulnerability;
+    if (tacticEl) tacticEl.textContent = char.dna.recommendedTactic;
+    if (donotsEl) donotsEl.textContent = char.dna.donots;
+  }
+
+  // Profile Selector
+  document.querySelectorAll('.profile-select-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.profile-select-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.selectedProfileId = btn.dataset.profileId;
+      renderCharacterView();
+      renderChatMessages();
+      playBeep('click');
+    });
+  });
+
+  // Global Clipboard Event
+  document.addEventListener('click', (e) => {
+    const copyTarget = e.target.closest('[data-copy]');
+    if (copyTarget) {
+      const text = copyTarget.getAttribute('data-copy');
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = copyTarget.textContent;
+        copyTarget.textContent = 'Kopyalandı!';
+        showToast(i18n[state.lang].copiedToast);
+        setTimeout(() => { copyTarget.textContent = orig; }, 1500);
+      });
+    }
+  });
+
+  // Initialize
+  updateLanguage();
 });
