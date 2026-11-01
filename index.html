@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copcatan AI — Multi-Platform Matchmaking & Messaging Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/src/style.css">
+</head>
+<body>
+  <div class="aurora-canvas">
+    <div class="aurora-glow-1"></div>
+    <div class="aurora-glow-2"></div>
+    <div class="aurora-glow-3"></div>
+  </div>
+
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="brand-section">
+        <img src="assets/images/logo.svg" alt="Copcatan AI Logo" class="brand-logo">
+        <div>
+          <h1 class="brand-title">Copcatan AI</h1>
+          <p class="brand-subtitle">Multi-Platform Matchmaking Intelligence Hub</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="pill-badge active"><span class="status-dot"></span> Core Online</span>
+        <span class="pill-badge">⚡ Sub-Second Engine</span>
+        <span class="pill-badge">✨ 11Hopem</span>
+      </div>
+    </header>
+
+    <main class="bento-grid">
+      <!-- Bento Card 1: Channel Overview Matrix (Span 12) -->
+      <section class="bento-card col-span-12">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-icon">⚡</div>
+            <h2 class="card-title">Omni-Channel Synchronization Matrix</h2>
+          </div>
+          <span class="pill-badge">4 Channels Connected</span>
+        </div>
+        <div class="platform-grid">
+          <div class="platform-stat-card">
+            <span class="platform-stat-title">Tinder</span>
+            <span class="platform-stat-val">Swipe AI</span>
+            <span class="platform-stat-badge">● Bio Scoring & Hooks</span>
+          </div>
+          <div class="platform-stat-card">
+            <span class="platform-stat-title">Bumble</span>
+            <span class="platform-stat-val">First Move</span>
+            <span class="platform-stat-badge">● 24h Timer & Openers</span>
+          </div>
+          <div class="platform-stat-card">
+            <span class="platform-stat-title">WhatsApp</span>
+            <span class="platform-stat-val">Chat Flow</span>
+            <span class="platform-stat-badge">● Pacing & Date Close</span>
+          </div>
+          <div class="platform-stat-card">
+            <span class="platform-stat-title">Instagram</span>
+            <span class="platform-stat-val">DM & Stories</span>
+            <span class="platform-stat-badge">● Vibe & Aesthetic Match</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Card 2: Profile Intelligence & Vibe Scorer (Span 8) -->
+      <section class="bento-card col-span-8">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-icon">🎯</div>
+            <h2 class="card-title">Profile Evaluation & Vibe Diagnostics</h2>
+          </div>
+          <div class="platform-pills">
+            <button class="platform-btn active" data-platform="tinder">Tinder</button>
+            <button class="platform-btn" data-platform="bumble">Bumble</button>
+            <button class="platform-btn" data-platform="instagram">Instagram</button>
+            <button class="platform-btn" data-platform="whatsapp">WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="bioInput">Target Profile Bio & Context</label>
+          <textarea id="bioInput" class="input-textarea" rows="3">Coffee fanatic, alpine hiker, and weekend gallery explorer. Looking for someone who knows the best flat white in the city.</textarea>
+        </div>
+
+        <button id="analyzeBioBtn" class="action-btn">Run AI Deep Vibe Diagnostics</button>
+
+        <div class="score-display-ring">
+          <div id="scoreValue" class="score-number">88</div>
+          <div class="score-info">
+            <span id="archetypeValue" class="archetype-pill">High-Energy Adventurer</span>
+            <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Excellent Conversational Potential</h3>
+            <p style="font-size: 12px; color: var(--text-secondary);">High engagement probability with multiple natural icebreaker angles.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <h4 style="font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 10px;">Strengths & Highlights</h4>
+          <div id="strengthsList">
+            <div class="list-item-clean"><div class="list-dot"></div>Clear conversational hooks with tangible interests</div>
+            <div class="list-item-clean"><div class="list-dot"></div>Optimized length with balanced intrigue and warmth</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <h4 style="font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 10px;">Tailored High-Response Openers</h4>
+          <div id="openingsList">
+            <div class="icebreaker-card">
+              <span class="icebreaker-text">"If our first weekend had a highlight reel, what would lead the montage?"</span>
+              <button class="copy-mini-btn" data-copy-text="If our first weekend had a highlight reel, what would lead the montage?">Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Card 3: Icebreaker Studio (Span 4) -->
+      <section class="bento-card col-span-4">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-icon">✨</div>
+            <h2 class="card-title">Icebreaker Lab</h2>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="toneSelector">Selected Tone</label>
+          <select id="toneSelector" class="input-textarea" style="min-height: 44px; padding: 8px 12px;">
+            <option value="witty">Witty & Playful</option>
+            <option value="flirty">Subtly Flirty</option>
+            <option value="direct">Direct & Confident</option>
+          </select>
+        </div>
+
+        <button id="generateIcebreakerBtn" class="action-btn" style="margin-bottom: 18px;">Generate Openers</button>
+
+        <div id="icebreakerContainer">
+          <div class="icebreaker-card">
+            <span class="icebreaker-text">"Your move: two truths and a wildly improbable travel tale?"</span>
+            <button class="copy-mini-btn" data-copy-text="Your move: two truths and a wildly improbable travel tale?">Copy</button>
+          </div>
+          <div class="icebreaker-card">
+            <span class="icebreaker-text">"I must admit, your bio set a dangerously high standard for our first exchange."</span>
+            <button class="copy-mini-btn" data-copy-text="I must admit, your bio set a dangerously high standard for our first exchange.">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Card 4: WhatsApp & Instagram Chat Momentum Advisor (Span 12) -->
+      <section class="bento-card col-span-12">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-icon">💬</div>
+            <h2 class="card-title">Conversation Flow & Date Escalation Advisor</h2>
+          </div>
+          <span class="pill-badge active">Live Sentiment Analysis</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px;">
+          <div>
+            <div class="chat-bubble-container">
+              <div class="chat-bubble inbound">Hey! I loved that exhibition you mentioned, were you there last weekend?</div>
+              <div class="chat-bubble outbound">Yes! It was incredible, especially the contemporary photography gallery.</div>
+              <div class="chat-bubble inbound">No way, photography is literally my favorite medium. We should grab a matcha and discuss!</div>
+            </div>
+            <button id="analyzeChatBtn" class="action-btn">Analyze Conversation Dynamics</button>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.25); border-radius: 16px; padding: 18px; border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="platform-stat-title">Engagement Index</span>
+              <div id="chatInterestMeter" style="font-size: 32px; font-weight: 800; color: #10b981; margin: 4px 0 10px;">88%</div>
+              <span class="platform-stat-title">Flow Diagnostic</span>
+              <div id="chatSentimentTag" style="font-size: 14px; color: var(--text-primary); font-weight: 600; margin-bottom: 12px;">High Warmth & Fast Latency</div>
+              <span class="platform-stat-title">Recommended Next Move</span>
+              <div id="chatNextActionTag" style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">High engagement detected. Propose a specific coffee or evening plan.</div>
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 14px;">End-to-end encrypted session. No private message tokens retained.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div>
+        <span>Copcatan AI &copy; 2026 </span>
+        <a href="https://11hopem.com" class="footer-link" target="_blank" rel="noopener">11Hopem</a>. All rights reserved.
+      </div>
+      <div>
+        <span>Multi-Platform Suite: Web &middot; iOS &middot; Android</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="web/src/app.js"></script>
+</body>
+</html>

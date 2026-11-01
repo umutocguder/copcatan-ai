@@ -6,7 +6,10 @@
   "license": "11Hopem Proprietary",
   "homepage": "https://11hopem.com",
   "scripts": {
-    "test": "python3 -m unittest discover -s tests",
-    "lint": "python3 -m py_compile src/*.py tests/*.py 2>/dev/null || true"
+    "test": "python3 -m unittest discover -s tests && python3 -m unittest discover -s backend/tests",
+    "test:backend": "python3 -m unittest discover -s backend/tests",
+    "test:scaffold": "python3 -m unittest discover -s tests",
+    "web:dev": "npx serve web",
+    "backend:dev": "uvicorn backend.app.main:app --reload --port 8000"
   }
 }
