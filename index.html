@@ -23,22 +23,25 @@
         </div>
         <div class="brand-title-group">
           <h1 data-i18n="appName">Çöpçatan AI</h1>
-          <p data-i18n="appSubtitle">Otonom Flört & Sosyal Zeka Ajanı · Story Analizi · WP & DM Autopilot</p>
+          <p data-i18n="appSubtitle">Otonom Flört & Sosyal Zeka Hub'ı · Tinder · Bumble · Instagram · WhatsApp</p>
         </div>
       </a>
 
       <nav class="nav-tabs-group" aria-label="Main Navigation">
-        <button class="nav-tab-btn active" data-tab="story">
-          <span data-i18n="tabStory">📸 Story Analizi</span>
+        <button class="nav-tab-btn active" data-tab="swipe">
+          <span data-i18n="tabSwipe">🂡 Tinder Swipe</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="bumble">
+          <span data-i18n="tabBumble">🐝 Bumble Studio</span>
+        </button>
+        <button class="nav-tab-btn" data-tab="story">
+          <span data-i18n="tabStory">📸 Story Radarı</span>
         </button>
         <button class="nav-tab-btn" data-tab="autopilot">
-          <span data-i18n="tabAutopilot">🤖 Otonom Chat Ajanı</span>
+          <span data-i18n="tabAutopilot">🤖 Otonom Chat</span>
         </button>
         <button class="nav-tab-btn" data-tab="mood">
-          <span data-i18n="tabMood">🎭 Ruh Hali & Komut</span>
-        </button>
-        <button class="nav-tab-btn" data-tab="character">
-          <span data-i18n="tabCharacter">🧬 Karakter Çıkartıcı</span>
+          <span data-i18n="tabMood">🎭 Ruh Hali & DNA</span>
         </button>
       </nav>
 
@@ -52,8 +55,194 @@
       </div>
     </header>
 
-    <!-- TAB 1: STORY RADAR & FIRST MESSAGE ENGINE -->
-    <section id="tab-story" class="tab-content-panel active">
+    <!-- ========================================== -->
+    <!-- TAB 1: TINDER SWIPE ENGINE                 -->
+    <!-- ========================================== -->
+    <section id="tab-swipe" class="tab-content-panel active">
+      <div class="swipe-workspace">
+        <div>
+          <div class="card-deck-wrapper">
+            <div id="currentActiveCard" class="tinder-card">
+              <div class="card-inner-flip">
+                <!-- Front Face: Profile Card -->
+                <div class="card-face front">
+                  <img id="cardPhoto" src="" alt="Profil Fotoğrafı" class="card-photo-img">
+                  <div class="card-gradient-scrim"></div>
+                  
+                  <div class="card-front-content">
+                    <div id="cardTags" class="card-tag-row"></div>
+                    
+                    <div class="card-name-line">
+                      <span id="cardName" class="card-name"></span>
+                      <span id="cardAge" class="card-age"></span>
+                      <span class="card-verified-icon" title="Onaylı Profil">✓</span>
+                    </div>
+
+                    <div class="card-meta-line">
+                      <span id="cardRole"></span>
+                      <span>&bull;</span>
+                      <span id="cardDist"></span>
+                    </div>
+
+                    <p id="cardBio" class="card-bio-text"></p>
+                  </div>
+                </div>
+
+                <!-- Back Face: Instant Deep AI Diagnosis -->
+                <div class="card-face back">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
+                      <span style="font-size: 11px; font-weight: 700; color: var(--text-faint); text-transform: uppercase;">Yapay Zeka Profil Analizi</span>
+                      <span style="font-size: 11px; color: var(--accent-emerald);">Doğrulanmış Algı Verisi</span>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                      <div id="aiScoreVal" style="font-family: var(--font-display); font-size: 38px; font-weight: 800; color: var(--tinder-pink);">94%</div>
+                      <div>
+                        <div id="aiArchetypeVal" style="font-size: 14px; font-weight: 700; color: #fff;">Estetik Küratör</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">Yüksek sohbet duyarlılığı ve ince zevk kalibrasyonu.</div>
+                      </div>
+                    </div>
+
+                    <div style="margin-bottom: 18px;">
+                      <div style="font-size: 12px; font-weight: 700; color: #34d399; margin-bottom: 8px;">Kritik Sinerji Noktaları (Green Flags)</div>
+                      <div id="greenFlagsList"></div>
+                    </div>
+
+                    <div>
+                      <div style="font-size: 12px; font-weight: 700; color: #fbbf24; margin-bottom: 8px;">Dikkat Edilmesi Gerekenler</div>
+                      <div id="redFlagsList"></div>
+                    </div>
+                  </div>
+
+                  <button class="control-btn btn-flip" onclick="document.getElementById('currentActiveCard').classList.remove('flipped')" style="width: 100%; margin-top: 16px;">
+                    Fotoğraflara Geri Dön
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Bar Under Deck -->
+          <div class="swipe-controls-bar">
+            <button id="btnRewind" class="control-btn" title="Geri Al (R)">↺</button>
+            <button id="btnPass" class="control-btn btn-pass" title="Pas Geç (Sol Ok)">✕</button>
+            <button id="btnSuperlike" class="control-btn btn-superlike" title="Superlike (Yukarı Ok)">★</button>
+            <button id="btnLike" class="control-btn btn-like" title="Beğen (Sağ Ok)">♥</button>
+            <button id="btnFlipCard" class="control-btn btn-flip" title="AI Teşhisini İncele (Boşluk)">
+              <span>⚡ AI Teşhisi</span>
+            </button>
+          </div>
+          <div style="text-align: center; margin-top: 10px; font-size: 11px; color: var(--text-faint);">
+            Klavye Kısayolları: &larr; Pas &bull; &rarr; Beğen &bull; &uarr; Superlike &bull; Space: Kartı Çevir &bull; R: Geri Al
+          </div>
+        </div>
+
+        <!-- Right Side: AI Strategy & Custom Openers Breakdown -->
+        <div class="intelligence-breakdown-card">
+          <div class="section-hero-title">
+            <div>
+              <h2>Profil Eşleşme Zekası</h2>
+              <p style="font-size: 13px; color: var(--text-muted);">Ton, yaşam tarzı ve yanıt verme olasılığı üzerine derin nöral analiz.</p>
+            </div>
+            <span class="tag-badge" style="background: rgba(253, 38, 125, 0.12); color: var(--tinder-pink); border-color: rgba(253, 38, 125, 0.25);">
+              Canlı Kalibrasyon
+            </span>
+          </div>
+
+          <!-- Metrics Row -->
+          <div class="metrics-pill-grid">
+            <div class="metric-pill">
+              <span class="metric-label">Sohbet Yüzeyi</span>
+              <span class="metric-value">9.2 / 10</span>
+              <span class="metric-sub">Çok sayıda somut kanca</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-label">Buluşma Sürtünmesi</span>
+              <span class="metric-value">Düşük (%18)</span>
+              <span class="metric-sub">Kahve/etkinlik randevusuna açık</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-label">Yanıt İhtimali</span>
+              <span class="metric-value">%88</span>
+              <span class="metric-sub">Kalibre edilmiş ilk mesajla</span>
+            </div>
+          </div>
+
+          <!-- Tailored High-Response Openers -->
+          <div class="openers-container">
+            <h3>Kişiye Özel Yüksek Dönüşümlü İlk Mesajlar</h3>
+            <div id="openersList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: BUMBLE FIRST MOVE STUDIO            -->
+    <!-- ========================================== -->
+    <section id="tab-bumble" class="tab-content-panel">
+      <div class="bumble-workspace">
+        <div class="bumble-panel">
+          <div class="bumble-timer-widget">
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; color: var(--text-faint); font-weight: 700;">İlk Hamle Süresi</div>
+              <div id="bumbleTimerVal" class="timer-countdown">23:44:18</div>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
+              Eşleşmeler 24 saatte zaman aşımına uğrar. İlk mesaj tüm sohbet dinamiğini belirler.
+            </div>
+          </div>
+
+          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Bumble Prompt Yanıtlayıcı</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">Profilindeki prompt'a göre yüksek merak uyandıran ilk hamleleri seç:</p>
+
+          <div class="opener-card" style="margin-bottom: 12px;">
+            <div class="opener-text-group">
+              <span class="tag-badge" style="color: var(--bumble-gold); margin-bottom: 6px;">Prompt: İki Doğru Bir Yalan</span>
+              <p class="opener-quote">"Paraşütle atlama hikayesinin tamamen uydurma olduğunu, ama espresso makinesi takıntısının fazlasıyla gerçek olduğunu tahmin ediyorum."</p>
+              <p class="opener-rationale">Doğruyu şakacı bir meydan okumayla tahmin ederek teyit etmesini sağlar.</p>
+            </div>
+            <button class="copy-pill-btn" data-copy="Paraşütle atlama hikayesinin tamamen uydurma olduğunu, ama espresso makinesi takıntısının fazlasıyla gerçek olduğunu tahmin ediyorum.">Kopyala</button>
+          </div>
+
+          <div class="opener-card" style="margin-bottom: 12px;">
+            <div class="opener-text-group">
+              <span class="tag-badge" style="color: var(--bumble-gold); margin-bottom: 6px;">Prompt: En İyi Seyahat Anısı</span>
+              <p class="opener-quote">"O fotoğraf ya kusursuz bir gezi rotasına ya da efsane bir hikayeye dönüşen lojistik bir felakete benziyor. Hangisiydi?"</p>
+              <p class="opener-rationale">Maceracı ruhunu onaylar ve detaylı anlatıma davet eder.</p>
+            </div>
+            <button class="copy-pill-btn" data-copy="O fotoğraf ya kusursuz bir gezi rotasına ya da efsane bir hikayeye dönüşen lojistik bir felakete benziyor. Hangisiydi?">Kopyala</button>
+          </div>
+        </div>
+
+        <div class="bumble-panel">
+          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Soru Oyunu Destesi</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">Klişe 'nasılsın' kalıplarını atla ve hafif provokatif sorularla başla:</p>
+
+          <div class="opener-card" style="margin-bottom: 12px;">
+            <div class="opener-text-group">
+              <p class="opener-quote">"Sıkıcı biriyle 10/10 lüks akşam yemeği mi, yoksa dünyanın en zeki insanıyla salaş sokak lezzeti mi?"</p>
+              <p class="opener-rationale">Konfor ile sohbet merakı arasındaki değer hiyerarşisini ortaya çıkarır.</p>
+            </div>
+            <button class="copy-pill-btn" data-copy="Sıkıcı biriyle 10/10 lüks akşam yemeği mi, yoksa dünyanın en zeki insanıyla salaş sokak lezzeti mi?">Kopyala</button>
+          </div>
+
+          <div class="opener-card">
+            <div class="opener-text-group">
+              <p class="opener-quote">"Arkadaş masasında söylesen anında tartışma başlatacak en masum fikrin nedir?"</p>
+              <p class="opener-rationale">Filtresiz ve zeki bir sohbet için anında pas atar.</p>
+            </div>
+            <button class="copy-pill-btn" data-copy="Arkadaş masasında söylesen anında tartışma başlatacak en masum fikrin nedir?">Kopyala</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: STORY RADARI & İLK MESAJ AVCISI     -->
+    <!-- ========================================== -->
+    <section id="tab-story" class="tab-content-panel">
       <div class="story-workspace">
         <!-- Left: Story Mockup with Object Detection Radar -->
         <div class="story-card-preview">
@@ -76,227 +265,240 @@
               </div>
             </div>
 
-            <img id="storyMockupImg" src="" alt="Story Preview" class="story-mockup-img">
+            <img id="storyMockupImg" src="" alt="Story Önizleme" class="story-mockup-img">
 
             <div class="story-detected-radar">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 11px; font-weight: 700; color: #38bdf8; text-transform: uppercase;">👁️ AI Görsel Algılama Radarı</span>
-                <span style="font-size: 10px; color: var(--accent-emerald);">%98 Tespit Doğruluğu</span>
+              <div style="font-size: 11px; font-weight: 700; color: var(--accent-highlight); text-transform: uppercase; margin-bottom: 4px;">
+                🎯 Görsel Algı Radarı Tespitleri:
               </div>
-              <div id="storyDetectedTags" class="story-detected-tag-line"></div>
+              <div id="storyDetectedList" class="story-detected-tag-line"></div>
             </div>
-          </div>
-
-          <div style="font-size: 12px; color: var(--text-faint); text-align: center;">
-            Yapay zeka story'deki arkaplan detaylarını (kitap, mekan, çalan müzik, obje) analiz eder.
           </div>
         </div>
 
-        <!-- Right: Best First Messages Generated -->
-        <div class="character-dna-card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <!-- Right: Story Intelligence & High-Conversion Openers -->
+        <div class="story-analysis-output">
+          <div class="section-hero-title">
             <div>
-              <h2 style="font-family: var(--font-display); font-size: 22px; font-weight: 700;">En Dikkat Çekici İlk Mesajlar</h2>
-              <p style="font-size: 13px; color: var(--text-muted);">Diğer 50 kişinin attığı sıkıcı "Çok güzelsin" mesajlarından anında ayrışan, story'deki detayı yakalayan kancalar.</p>
+              <h2>Story Analiz Raporu & İlk Mesaj Kancaları</h2>
+              <p style="font-size: 13px; color: var(--text-muted);">Görseldeki alt metni çözümler; klişe iltifatlar yerine merak uyandıran yanıtlar üretir.</p>
             </div>
-            <span class="tag-badge" style="background: rgba(253, 38, 125, 0.15); color: var(--tinder-pink); border-color: rgba(253, 38, 125, 0.3);">
-              Yüksek Yanıt İhtimali
+            <span class="tag-badge" style="background: rgba(217, 70, 239, 0.15); color: #d946ef; border-color: rgba(217, 70, 239, 0.3);">
+              Instagram DM Radarı
             </span>
           </div>
 
-          <div id="storyGeneratedHooks"></div>
+          <div style="background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; margin-bottom: 24px;">
+            <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 6px;">Görsel Kompozisyon Analizi</div>
+            <p id="storyContextText" style="font-size: 13px; color: var(--text-primary); line-height: 1.5;"></p>
+          </div>
 
-          <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; margin-top: 20px;">
-            <div style="font-size: 12px; font-weight: 700; color: #34d399; margin-bottom: 6px;">💡 İlk Mesaj Altın Kuralı</div>
-            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
-              Asla fiziksel iltifatla başlama. Story'deki özgün bir detaya (kitabın ismi, kahve çekirdeği, mekanın havası) dair zeki bir soru veya esprili bir iddia, yanıt oranını <strong>4.8 kat</strong> artırır.
+          <div style="margin-bottom: 12px;">
+            <h3 style="font-size: 14px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">
+              En Yüksek Yanıt Oranlı İlk Mesaj Önerileri
+            </h3>
+            <div id="storyHooksList"></div>
+          </div>
+
+          <!-- Custom Story Analyzer Box -->
+          <div style="background: var(--surface-default); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px; margin-top: 24px;">
+            <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 8px;">Kendi Karşılaştığın Story'yi Yaz veya URL Yapıştır</h4>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+              Story'deki objeleri veya sahneyi kısaca tarif et; yapay zeka hemen en etkili ilk mesajı türetsin:
             </p>
+            <textarea id="customStoryPrompt" class="input-textarea" style="width: 100%; min-height: 80px; margin-bottom: 10px; background: rgba(0,0,0,0.3); color: #fff; padding: 10px; border-radius: 8px; border: 1px solid var(--border-subtle); outline: none;" placeholder="Örn: Masada sushi tabağı, arka planda Boğaz köprüsü, loş ışık..."></textarea>
+            <button id="btnGenerateCustomHook" class="action-btn" style="background: var(--tinder-gradient); padding: 10px 18px; border-radius: 8px; border: none; color: #fff; font-weight: 700; cursor: pointer;">
+              Story'ye Özel Mesaj Üret
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: AUTONOMOUS CHAT AGENT -->
+    <!-- ========================================== -->
+    <!-- TAB 4: OTONOM CHAT AJANI (WP & INSTA)      -->
+    <!-- ========================================== -->
     <section id="tab-autopilot" class="tab-content-panel">
-      <!-- Autopilot Status & Toggle Banner -->
-      <div class="autopilot-banner">
-        <div class="autopilot-status-box">
-          <label class="autopilot-toggle-switch">
-            <input type="checkbox" id="autopilotToggle" checked>
-            <span class="toggle-slider"></span>
-          </label>
-          <div>
-            <h3 style="font-size: 15px; font-weight: 700;" data-i18n="autopilotActive">Otonom Autopilot Açık</h3>
-            <p style="font-size: 12px; color: var(--text-muted);" data-i18n="autopilotDesc">Gelen mesajları karaktere göre insan gibi düşünerek otomatik yanıtlar.</p>
-          </div>
-        </div>
-
-        <div style="display: flex; gap: 8px;">
-          <span class="tag-badge" style="color: #25d366;">WhatsApp</span>
-          <span class="tag-badge" style="color: #e1306c;">Instagram</span>
-          <span class="tag-badge" style="color: #f59e0b;">Bumble</span>
-          <span class="tag-badge" style="color: #fd267d;">Tinder</span>
-        </div>
-      </div>
-
-      <div class="agent-workspace">
-        <!-- Left: Realistic Smartphone Chat with Autonomous Simulator -->
+      <div class="chat-copilot-grid">
+        <!-- Smartphone Mockup -->
         <div class="phone-mockup">
           <div class="phone-screen">
             <div class="phone-header">
-              <div class="phone-header-left">
-                <img id="agentContactAvatar" src="" alt="Avatar" class="phone-avatar">
-                <div>
-                  <h4 id="agentContactName">Defne (Kaçınan)</h4>
-                  <span style="font-size: 11px; color: #34d399;">● Autopilot Dinliyor</span>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <img id="chatContactAvatar" src="" alt="Contact" class="phone-avatar">
+                <div class="phone-contact-info">
+                  <h4 id="chatContactName">Defne Özkan</h4>
+                  <span>● Çevrimiçi</span>
                 </div>
               </div>
-              <span style="font-size: 11px; color: var(--text-faint); font-family: var(--font-mono);">Encrypted</span>
+              <div style="display: flex; gap: 6px;">
+                <button class="target-profile-btn active" data-profile-id="c1" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border-subtle); color: #fff; border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer;">Defne</button>
+                <button class="target-profile-btn" data-profile-id="c2" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border-subtle); color: #fff; border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer;">Elena</button>
+                <button class="target-profile-btn" data-profile-id="c3" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border-subtle); color: #fff; border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer;">Maya</button>
+              </div>
             </div>
 
-            <div id="agentMessagesBody" class="phone-messages-body"></div>
+            <!-- Messages Stream -->
+            <div id="chatMessagesBody" class="phone-messages-body"></div>
+
+            <div id="typingIndicator" class="typing-indicator-bubble" style="display: none;">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span style="font-size: 11px; color: var(--text-muted); margin-left: 8px;">Ajan yanıtı hesaplıyor ve yazıyor...</span>
+            </div>
 
             <div class="phone-input-bar">
-              <input id="agentMockupInput" type="text" class="phone-input" placeholder="Kızın attığı mesajı yaz ve Enter'a bas...">
-              <button id="agentMockupSendBtn" class="phone-send-btn">&uarr;</button>
+              <input id="phoneMockupInput" type="text" class="phone-input" placeholder="Gelen mesajı veya yanıtı buraya yaz...">
+              <button id="phoneMockupSendBtn" class="phone-send-btn">&uarr;</button>
             </div>
           </div>
         </div>
 
-        <!-- Right: Active AI Decision Center -->
-        <div>
-          <!-- Mood Selection Panel -->
-          <div class="mood-control-panel">
-            <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 6px;" data-i18n="moodTitle">Aktif Ruh Hali & Persona</h3>
-            <p style="font-size: 12px; color: var(--text-muted);">Yapay zekanın konuşma üslubunu tek tıkla değiştirin:</p>
-            <div class="mood-chips-row">
-              <button class="mood-chip-btn" data-mood="alpha">🔥 Alfa & Özgüvenli</button>
-              <button class="mood-chip-btn active" data-mood="flirty">😏 Flörtöz & İğneleyici</button>
-              <button class="mood-chip-btn" data-mood="intellectual">🧠 Zeki & Entelektüel</button>
-              <button class="mood-chip-btn" data-mood="mysterious">❄️ Gizemli & Mesafeli</button>
-              <button class="mood-chip-btn" data-mood="warm">☕ Rahat & Samimi</button>
+        <!-- Tactical Autopilot Controls -->
+        <div class="tactical-advice-box">
+          <div class="section-hero-title">
+            <div>
+              <h2>Otonom Sohbet Ajanı & Strateji Merkezi</h2>
+              <p style="font-size: 13px; color: var(--text-muted);">Gelen mesajları analiz eder, karşı tarafın karakter haritasına göre otonom yanıt üretir.</p>
             </div>
-
-            <!-- Custom Instruction Input -->
-            <div class="custom-instruction-box">
-              <input id="customInstructionInput" type="text" class="custom-instruction-input" placeholder="Özel talimat ver (Örn: 'Biraz soğuk yap', 'Haftasonu Moda\'da kahveye bağla')...">
-              <button id="applyInstructionBtn" class="apply-instruction-btn" data-i18n="applyBtn">Uygula</button>
+            
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 12px; font-weight: 700; color: var(--accent-whatsapp);">Otonom Autopilot</span>
+              <label class="switch-toggle" style="position: relative; display: inline-block; width: 44px; height: 24px;">
+                <input id="autopilotToggle" type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                <span class="slider round" style="position: absolute; cursor: pointer; inset: 0; background-color: var(--accent-whatsapp); border-radius: 24px; transition: .4s;"></span>
+              </label>
             </div>
           </div>
 
-          <!-- Live Tactical Rules Applied -->
-          <div class="character-dna-card">
-            <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">Aktif Otonom Konuşma Kuralları</h3>
-            <div class="dna-attribute-grid">
-              <div class="dna-attribute-item">
-                <span style="font-size: 11px; color: var(--text-faint); text-transform: uppercase; font-weight: 700;">Mesaj Pacing / Zamanlama</span>
-                <div style="font-size: 14px; font-weight: 700; color: #fff; margin-top: 4px;">1.8s - 3.5s İnsan Gecikmesi</div>
-                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Bot gibi anında cevap vermez, bekletir.</div>
-              </div>
-              <div class="dna-attribute-item">
-                <span style="font-size: 11px; color: var(--text-faint); text-transform: uppercase; font-weight: 700;">Maksimum Mesaj Boyutu</span>
-                <div style="font-size: 14px; font-weight: 700; color: var(--accent-emerald); margin-top: 4px;">Kısa & Öz Tutuluyor</div>
-                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Asla karşı taraftan uzun paragraflar yazmaz.</div>
-              </div>
+          <!-- Metrics Row -->
+          <div class="metrics-pill-grid">
+            <div class="metric-pill">
+              <span class="metric-label">İlgi & Sıcaklık</span>
+              <span id="chatInterestScore" class="metric-value" style="color: var(--accent-whatsapp);">92%</span>
+              <span class="metric-sub">Hızlı yanıt süresi & açık uçlu sorular</span>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: MOOD & PERSONA DIRECTOR -->
-    <section id="tab-mood" class="tab-content-panel">
-      <div class="bumble-workspace">
-        <div class="bumble-panel">
-          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Flört Persona Kılavuzu</h3>
-          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
-            Seçtiğiniz ruh haline göre yapay zekanın konuşma psikolojisi anında evrilir:
-          </p>
-
-          <div class="opener-card">
-            <div class="opener-text-group">
-              <span class="tag-badge" style="color: var(--tinder-pink); margin-bottom: 6px;">🔥 Alfa & Özgüvenli Mod</span>
-              <p class="opener-quote">"Peşinden koşmaz, onay aramaz. Net alternatif sunar."</p>
-              <p class="opener-rationale">Örnek: "Perşembe 18:30'da Kadıköy'de espresso içiyorum, uyarsa eşlik et."</p>
+            <div class="metric-pill">
+              <span class="metric-label">Tempo Teşhisi</span>
+              <span id="chatMomentumText" class="metric-value" style="font-size: 16px;">Kusursuz Pencere</span>
+              <span class="metric-sub">Dengeli mesaj uzunluğu ve oranı</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-label">Önerilen Aksiyon</span>
+              <span class="metric-value" style="font-size: 16px; color: var(--accent-bumble);">Randevuya Geç</span>
+              <span class="metric-sub">Uygulamadan çıkarıp yüz yüze taşı</span>
             </div>
           </div>
 
-          <div class="opener-card">
-            <div class="opener-text-group">
-              <span class="tag-badge" style="color: var(--bumble-gold); margin-bottom: 6px;">😏 Flörtöz & İğneleyici Mod</span>
-              <p class="opener-quote">"Tatlı sert takılır, rekabet yaratır, gülümseterek merak ettirir."</p>
-              <p class="opener-rationale">Örnek: "Sen hep böyle iddialı mısın yoksa bana mı denk geldi?"</p>
-            </div>
+          <div style="background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; margin-bottom: 24px;">
+            <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Taktiksel Durum Özeti</div>
+            <p id="chatAdviceParagraph" style="font-size: 13px; color: #e2e8f0; line-height: 1.5;"></p>
           </div>
 
-          <div class="opener-card">
-            <div class="opener-text-group">
-              <span class="tag-badge" style="color: var(--accent-cyan); margin-bottom: 6px;">🧠 Zeki & Entelektüel Mod</span>
-              <p class="opener-quote">"Kültürel detayları yakalar, yüzeysel soruları eler."</p>
-              <p class="opener-rationale">Örnek: "O sergideki ses yerleştirmesini kimse fark etmemişti, zevkine şapka çıkardım."</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="bumble-panel">
-          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Anlık Komut Test Laboratuvarı</h3>
-          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
-            Yapay zekaya istediğin herhangi bir rolü veya flört kuralını emret:
-          </p>
-
-          <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 16px;">
-            <div style="font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 8px;">Kullanabileceğiniz Popüler Komutlar:</div>
-            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-muted);">
-              <div style="cursor: pointer;" onclick="document.getElementById('customInstructionInput').value = 'Biraz ilgisiz davran, geç cevap ver'; showToast('Komut seçildi!');">
-                &bull; <em>"Biraz ilgisiz davran, geç cevap ver"</em>
-              </div>
-              <div style="cursor: pointer;" onclick="document.getElementById('customInstructionInput').value = 'Bu hafta sonu kahveye davet et ama zorlama'; showToast('Komut seçildi!');">
-                &bull; <em>"Bu hafta sonu kahveye davet et ama zorlama"</em>
-              </div>
-              <div style="cursor: pointer;" onclick="document.getElementById('customInstructionInput').value = 'Esprili dalga geç, merak uyandır'; showToast('Komut seçildi!');">
-                &bull; <em>"Esprili dalga geç, merak uyandır"</em>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: CHARACTER PROFILER & CHAT DNA -->
-    <section id="tab-character" class="tab-content-panel">
-      <div class="bumble-workspace">
-        <!-- Target Selector & Extracted Profile -->
-        <div class="character-dna-card">
+          <!-- Goal Selector -->
           <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase;">
-            Analiz Edilmiş Hedef Profiller:
+            Ajanın Odak Hedefini Seç:
           </div>
-          <div style="display: flex; gap: 8px; margin-bottom: 20px;">
-            <button class="profile-select-btn active copy-pill-btn" data-profile-id="c1">Defne (Mimar / Kaçınan)</button>
-            <button class="profile-select-btn copy-pill-btn" data-profile-id="c2">Selin (Gastronomi / Enerjik)</button>
-          </div>
-
-          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
-            <div style="font-family: var(--font-display); font-size: 26px; font-weight: 800; color: #fff;" id="dnaProfileName">Defne, 26</div>
-            <span class="tag-badge" style="color: #38bdf8;">DNA Çıkarıldı</span>
+          <div class="goal-selector-row" style="display: flex; gap: 8px; margin-bottom: 20px;">
+            <button class="goal-pill-btn active" data-goal="coffee" style="background: var(--surface-raised); border: 1px solid var(--border-subtle); color: #fff; padding: 8px 14px; border-radius: 8px; cursor: pointer;">☕ Kahve / İçecek Randevusu</button>
+            <button class="goal-pill-btn" data-goal="instagram" style="background: var(--surface-raised); border: 1px solid var(--border-subtle); color: #fff; padding: 8px 14px; border-radius: 8px; cursor: pointer;">📸 Instagram'a Taşı</button>
+            <button class="goal-pill-btn" data-goal="banter" style="background: var(--surface-raised); border: 1px solid var(--border-subtle); color: #fff; padding: 8px 14px; border-radius: 8px; cursor: pointer;">🎭 Şakacı Gerilim & Flört</button>
           </div>
 
-          <div class="dna-attribute-grid">
-            <div class="dna-attribute-item">
-              <span style="font-size: 11px; color: var(--text-faint); text-transform: uppercase; font-weight: 700;">Bağlanma Stili</span>
-              <div id="dnaAttachment" style="font-size: 13px; font-weight: 700; color: #fbbf24; margin-top: 4px;">Kaçınan & Bağımsız (Dismissive Avoidant)</div>
+          <!-- Suggested Tactical Replies -->
+          <div id="chatSuggestionsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: RUH HALİ & KARAKTER DNA             -->
+    <!-- ========================================== -->
+    <section id="tab-mood" class="tab-content-panel">
+      <!-- Dynamic Mood Selector -->
+      <div class="mood-chips-container" style="background: var(--surface-default); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 24px; margin-bottom: 32px;">
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px;">Ajanın Ruh Halini & Kişiliğini Seç</h3>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+          Seçtiğin ruh haline göre tüm mesajlaşma, kelime seçimleri ve flört dozu anında yeniden kalibre edilir:
+        </p>
+
+        <div class="mood-chips-grid">
+          <button class="mood-chip-btn" data-mood="alpha">
+            <span class="mood-chip-icon">🦁</span>
+            <div>
+              <div class="mood-chip-title">Alfa & Karizmatik</div>
+              <div class="mood-chip-desc">Net, çerçeveyi çizen, özgüvenli ve kararlı.</div>
             </div>
-            <div class="dna-attribute-item">
-              <span style="font-size: 11px; color: var(--text-faint); text-transform: uppercase; font-weight: 700;">Kişilik Tipi (MBTI)</span>
-              <div id="dnaMbti" style="font-size: 13px; font-weight: 700; color: var(--accent-cyan); margin-top: 4px;">INTJ / Mimar</div>
+          </button>
+
+          <button class="mood-chip-btn active" data-mood="flirty">
+            <span class="mood-chip-icon">🔥</span>
+            <div>
+              <div class="mood-chip-title">Flörtöz & Esprili</div>
+              <div class="mood-chip-desc">Hafif takılmalar, eğlenceli gerilim ve tease.</div>
             </div>
+          </button>
+
+          <button class="mood-chip-btn" data-mood="intellectual">
+            <span class="mood-chip-icon">📚</span>
+            <div>
+              <div class="mood-chip-title">Entelektüel & Kültürlü</div>
+              <div class="mood-chip-desc">Kitap, sinema, sanat ve derin fikir paylaşımları.</div>
+            </div>
+          </button>
+
+          <button class="mood-chip-btn" data-mood="mysterious">
+            <span class="mood-chip-icon">🕶️</span>
+            <div>
+              <div class="mood-chip-title">Gizemli & Çekici</div>
+              <div class="mood-chip-desc">Az ve öz konuşan, merak uyandıran, kolay çözülmeyen.</div>
+            </div>
+          </button>
+
+          <button class="mood-chip-btn" data-mood="warm">
+            <span class="mood-chip-icon">☕</span>
+            <div>
+              <div class="mood-chip-title">Samimi & Doğal</div>
+              <div class="mood-chip-desc">Rahat, dostane, filtresiz ve güven veren yaklaşım.</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Custom Command Injection Input -->
+        <div style="margin-top: 20px; display: flex; gap: 12px; align-items: center;">
+          <input id="customMoodInstructionInput" type="text" class="input-textarea" style="flex: 1; padding: 12px; border-radius: 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); color: #fff; outline: none;" placeholder="Özel talimat ver (Örn: 'Biraz soğuk yap hemen cevap verme', 'Pazar günü Kadıköy'de sergiye çağır')...">
+          <button id="applyInstructionBtn" class="action-btn" style="background: var(--tinder-gradient); padding: 12px 24px; border-radius: 10px; border: none; color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap;">
+            Komutu Uygula
+          </button>
+        </div>
+      </div>
+
+      <!-- Character DNA Extractor -->
+      <div class="character-dna-workspace" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+        <!-- Extracted DNA Summary -->
+        <div class="character-dna-card" style="background: var(--surface-default); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 28px;">
+          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px;">Hedef Karakter DNA Haritası</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+            Önceki sohbet kalıplarından çıkarılan psikolojik profil:
+          </p>
+
+          <div class="dna-stat-row" style="margin-bottom: 14px;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Bağlanma Stili & Tepki Profili:</div>
+            <div id="dnaAttachment" style="font-size: 14px; font-weight: 600; color: #38bdf8; margin-top: 2px;"></div>
           </div>
 
-          <div style="margin-top: 20px;">
-            <div style="font-size: 12px; font-weight: 700; color: #34d399; margin-bottom: 6px;">🎯 Zayıf Noktaları & Yanıt Tetikleyicileri</div>
-            <p id="dnaVulnerability" style="font-size: 13px; color: var(--text-muted); line-height: 1.5;"></p>
+          <div class="dna-stat-row" style="margin-bottom: 14px;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted);">İdeal İletişim Ritmi:</div>
+            <div id="dnaRhythm" style="font-size: 14px; font-weight: 600; color: #10b981; margin-top: 2px;"></div>
           </div>
 
-          <div style="margin-top: 16px;">
+          <div class="dna-stat-row" style="margin-bottom: 14px;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Doğrulanmış İlgi Alanları:</div>
+            <div id="dnaInterests" style="font-size: 14px; font-weight: 600; color: #f59e0b; margin-top: 2px;"></div>
+          </div>
+
+          <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
             <div style="font-size: 12px; font-weight: 700; color: #f59e0b; margin-bottom: 6px;">⚡ Önerilen Otonom Taktik</div>
             <p id="dnaTactic" style="font-size: 13px; color: var(--text-muted); line-height: 1.5;"></p>
           </div>
@@ -308,7 +510,7 @@
         </div>
 
         <!-- Chat History Ingestion / Analyzer Tool -->
-        <div class="character-dna-card">
+        <div class="character-dna-card" style="background: var(--surface-default); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 28px;">
           <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Yeni Sohbet Dökümü veya Ekran Görüntüsü Yükle</h3>
           <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
             Kızla veya erkekle daha önce yaptığın konuşmaları buraya yapıştır; yapay zeka karakter haritasını çıkarsın:
@@ -318,7 +520,7 @@
 Ben: Hangi sergi?
 Kız: Moda'daki çağdaş sanat. Ses işleri hariç sıkıldım.</textarea>
 
-          <button class="action-btn" style="background: var(--tinder-gradient); padding: 12px; border-radius: 10px; border: none; color: #fff; font-weight: 700; width: 100%; cursor: pointer;" onclick="showToast('Sohbet Analiz Edildi: Karakter DNA Haritası Güncellendi!')">
+          <button id="btnAnalyzeChatLog" class="action-btn" style="background: var(--tinder-gradient); padding: 12px; border-radius: 10px; border: none; color: #fff; font-weight: 700; width: 100%; cursor: pointer;">
             Karakter Analizi Yap & Hafızaya Al
           </button>
         </div>
@@ -332,10 +534,13 @@ Kız: Moda'daki çağdaş sanat. Ses işleri hariç sıkıldım.</textarea>
         <a href="https://11hopem.com" target="_blank" rel="noopener">11Hopem</a>. Tüm hakları saklıdır.
       </div>
       <div>
-        <span>Otonom Flört Zekası &middot; Web &middot; iOS &middot; Android</span>
+        <span>Otonom Flört Zekası &middot; Tinder &middot; Bumble &middot; Instagram &middot; WhatsApp</span>
       </div>
     </footer>
   </div>
+
+  <!-- Toast Notification Element -->
+  <div id="toastNotification" class="toast-popup" style="position: fixed; bottom: 24px; right: 24px; background: rgba(15, 20, 32, 0.95); border: 1px solid var(--border-strong); color: #fff; padding: 12px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-card); backdrop-filter: blur(12px); font-size: 13px; font-weight: 600; display: none; z-index: 9999; animation: slideUpToast 0.2s ease-out forwards;"></div>
 
   <script src="web/src/app.js"></script>
 </body>

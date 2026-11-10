@@ -52,3 +52,4 @@ WORKLOG.md
 .clinerules
 *.agent.md
 .vercel
+.wrangler/
