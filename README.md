@@ -6,7 +6,7 @@
   <p><strong>Multi-Platform Matchmaking & Conversational Intelligence Suite</strong></p>
   <p><em>(Web &middot; iOS SwiftUI &middot; Android Jetpack Compose &middot; Core AI Backend)</em></p>
   <p>
-    <a href="https://copcatan.11hopem.com"><img src="https://img.shields.io/badge/Live%20Web-copcatan--ai.vercel.app-ff3366" alt="Live Demo" /></a>
+    <a href="https://copcatan.11hopem.com"><img src="https://img.shields.io/badge/Live%20Web-copcatan.11hopem.com-ff3366" alt="Live Demo" /></a>
     <a href="https://github.com/umutocguder/copcatan-ai"><img src="https://img.shields.io/badge/GitHub-Private%20Repo-blue" alt="GitHub Repo" /></a>
     <img src="https://img.shields.io/badge/Architecture-Multi--Platform-purple" alt="Architecture" />
     <img src="https://img.shields.io/badge/Tests-8%2F8%20Passing-brightgreen" alt="Tests" />
