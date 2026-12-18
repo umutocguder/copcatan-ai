@@ -2,7 +2,7 @@
   "name": "copcatan-ai-web",
   "version": "1.0.0",
   "description": "Ultra-modern web client for Copcatan AI matchmaking hub",
-  "author": "11Hopem <umutocgdr@gmail.com>",
+  "author": "11Hopem",
   "license": "UNLICENSED",
   "scripts": {
     "start": "npx serve ."
