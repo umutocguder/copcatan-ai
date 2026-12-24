@@ -1,5 +1,5 @@
 ---
-name: Copcatan AI
+name: 11Replies
 description: Tactical Matchmaking & Conversational Radar — an editorial dark radar interface with structured ruled data, calibrated social psychology metrics, zero AI-slop glows.
 colors:
   canvas: "#080b11"
@@ -84,7 +84,7 @@ rules:
   - "Web Audio synthesized auditory cues with user mute custody"
 ---
 
-# Copcatan AI — Design Specification & System Contract
+# 11Replies — Design Specification & System Contract
 
 ## 1. Visual Identity & Art Direction
 `copcatan-ai` is built as an editorial intelligence terminal for relationship and communication strategy. The aesthetic departs completely from consumer dating app clutter, embracing the focus of an advanced tactical tool:

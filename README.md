@@ -1,5 +1,5 @@
 <!-- Created by 11Hopem -->
-# Çöpçatan AI
+# 11Replies
 
 Helps with dating and chat apps (Tinder, Bumble, WhatsApp, Instagram): profile and bio feedback, opening messages, and reading how a chat is going.
 
