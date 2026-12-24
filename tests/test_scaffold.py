@@ -19,12 +19,10 @@ class TestCopcatanAIScaffold(unittest.TestCase):
             self.assertTrue(path.exists() and path.is_dir(), f"Missing directory: {dir_name}")
 
     def test_channels_configured(self):
-        """Verify targeted channels (Tinder, Bumble, WhatsApp, Instagram) are declared in architecture."""
-        agents_file = self.project_root / "AGENTS.md"
-        self.assertTrue(agents_file.exists())
-        content = agents_file.read_text(encoding="utf-8")
+        """Verify targeted channels (Tinder, Bumble, WhatsApp, Instagram) are documented in the README."""
+        content = (self.project_root / "README.md").read_text(encoding="utf-8")
         for channel in ["Tinder", "Bumble", "WhatsApp", "Instagram"]:
-            self.assertIn(channel, content, f"Channel not documented in AGENTS.md: {channel}")
+            self.assertIn(channel, content, f"Channel not documented in README.md: {channel}")
 
     def test_web_client_structure(self):
         """Verify Web client assets and index exist."""
